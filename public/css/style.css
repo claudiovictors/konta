@@ -275,7 +275,7 @@ h4,
 
 /* Auth Layout */
 .auth-body {
-    background-color: var(--background);
+    background-color: var(--surface);
     background-image: radial-gradient(circle at 18% 15%, rgba(22, 134, 93, 0.08), transparent 42%),
                       radial-gradient(circle at 82% 85%, rgba(22, 134, 93, 0.06), transparent 40%);
 }
@@ -291,10 +291,6 @@ h4,
 .auth-card {
     width: 100%;
     max-width: 430px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-card);
     padding: 2.25rem 2rem;
     display: flex;
     flex-direction: column;
@@ -349,6 +345,108 @@ h4,
 
 .auth-back-link:hover {
     color: var(--primary);
+}
+
+.auth-card-login,
+.auth-card-register {
+    max-width: 430px;
+    border-radius: 3px;
+    padding: 2.25rem 2.25rem 1.75rem;
+    gap: 1.25rem;
+}
+
+.auth-card-login .auth-title,
+.auth-card-register .auth-title {
+    font-size: 1.65rem;
+    line-height: 1.2;
+}
+
+.auth-security-notice {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    padding: 0.875rem 1rem;
+    border-radius: 6px;
+}
+
+.auth-card-login .auth-form {
+    gap: 0.75rem;
+}
+
+.auth-card-login .form-label {
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+}
+
+.auth-primary-btn {
+    background: #17a589 !important;
+    border-color: #17a589 !important;
+    margin-top: 0.25rem;
+    border-radius: 2px;
+}
+
+.auth-primary-btn:hover {
+    background: #128b74 !important;
+    border-color: #128b74 !important;
+}
+
+.auth-signup {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+.auth-signup a {
+    color: #1687c9;
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--border);
+}
+
+.auth-providers {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+}
+
+.auth-provider-btn {
+    height: 46px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.auth-provider-btn:hover {
+    background: var(--surface-muted);
+}
+
+.auth-provider-btn svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
 }
 
 /* =========================================

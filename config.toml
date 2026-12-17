@@ -1,0 +1,29 @@
+[app]
+name = "Konta"
+debug = true
+baseurl = "http://127.0.0.1:8080"
+port = 8000
+
+[database]
+driver = "mysql"
+host = "127.0.0.1"
+port = 3306
+username = "root"
+password = "gopher123"
+dbname = "konta_db"
+charset = "utf8mb4"
+parsetime = true
+loc = "Local"
+
+[database.pool]
+max_open = 25
+max_idle = 15
+conn_max_lifetime_minutes = 30
+
+[session]
+secret = "SwqYQVFoPN9vH8OSTXGOZRIt3I/XiBjZlNcg2lXldnL8kbKYVXpYmSPvfPrWELgt"
+cookie_name = "konta_session"
+max_age_hours = 24
+http_only = true
+secure = false
+same_site = "Lax"

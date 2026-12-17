@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-AO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#16865D" />
+    <title>Entrar | Konta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body class="auth-body">
+    <main class="auth-layout">
+      <section class="auth-card auth-card-login" aria-labelledby="login-heading">
+        <h1 class="auth-title" id="login-heading">Entrar na sua conta</h1>
+
+        <div class="auth-security-notice">
+          Detectámos uma atividade potencialmente suspeita nesta conta. Para proteger a sua conta,
+          pedimos que altere a palavra-passe caso tenha sido usada noutra conta.
+        </div>
+
+        <form class="auth-form" action="#" method="post" data-ui-form="login">
+          <div class="form-group">
+            <label for="login-email" class="form-label">E-mail</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="form-input"
+              placeholder="nome@exemplo.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password" class="form-label">Palavra-passe</label>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="form-input"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="icon-btn icon-btn-ghost password-toggle-btn" data-password-toggle aria-label="Mostrar ou ocultar palavra-passe">
+                <svg class="icon icon-sm icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <a href="#recuperar" class="auth-inline-link">Esqueceu a palavra-passe?</a>
+          <button type="submit" class="btn btn-primary btn-full auth-primary-btn">Continuar</button>
+        </form>
+
+        <p class="auth-signup">Não tem uma conta? <a href="/register">Criar conta</a></p>
+
+        <div class="auth-divider"><span>OU</span></div>
+
+        <div class="auth-providers">
+          <button type="button" class="auth-provider-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.4-.18-2.07H12v3.92h5.38a4.6 4.6 0 0 1-2 3.02v2.54h3.24c1.9-1.75 2.98-4.33 2.98-7.41z"/>
+              <path fill="#34A853" d="M12 22c2.7 0 4.97-.9 6.62-2.36l-3.24-2.54c-.9.6-2.05.96-3.38.96-2.61 0-4.82-1.76-5.61-4.13H3.04v2.62A10 10 0 0 0 12 22z"/>
+              <path fill="#FBBC05" d="M6.39 13.93A6 6 0 0 1 6.08 12c0-.67.11-1.32.31-1.93V7.45H3.04A10 10 0 0 0 2 12c0 1.61.38 3.14 1.04 4.55l3.35-2.62z"/>
+              <path fill="#EA4335" d="M12 5.94c1.47 0 2.79.51 3.83 1.5l2.88-2.88A9.63 9.63 0 0 0 12 2a10 10 0 0 0-8.96 5.45l3.35 2.62C7.18 7.7 9.39 5.94 12 5.94z"/>
+            </svg>
+            <span>Continuar com Google</span>
+          </button>
+
+          <button type="button" class="auth-provider-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#F25022" d="M2 2h9v9H2z"/>
+              <path fill="#7FBA00" d="M13 2h9v9h-9z"/>
+              <path fill="#00A4EF" d="M2 13h9v9H2z"/>
+              <path fill="#FFB900" d="M13 13h9v9h-9z"/>
+            </svg>
+            <span>Continuar com Microsoft Account</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
