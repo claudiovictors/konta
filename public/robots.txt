@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /login
+Disallow: /transactions
+Disallow: /budgets
+Disallow: /reports
+Disallow: /settings
+Disallow: /static/

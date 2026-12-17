@@ -1,0 +1,177 @@
+{{ define "sidebar" }}
+
+    <aside class="sidebar" id="app-sidebar" aria-label="Navegação principal">
+    <div class="sidebar-top">
+        <a
+        href="/dashboard"
+        class="brand-link"
+        aria-label="Konta - Página inicial"
+        >
+        <span class="brand-mark" aria-hidden="true">
+            <svg class="brand-svg" viewBox="0 0 32 32" fill="none">
+            <path
+                d="M23.5 3.01C18.8 8.8 14.5 14.5 12.6 18.6C11.9 20.1 13.4 21.1 14.8 19.9C18.6 16.5 24.0 12.6 29.59 9.66A15 15 0 1 1 23.5 3.01Z"
+                fill="currentColor"
+            />
+            </svg>
+        </span>
+        <span class="brand-name">Konta</span>
+        </a>
+        <button
+        type="button"
+        class="icon-btn sidebar-close-btn"
+        data-sidebar-close
+        aria-label="Fechar menu"
+        >
+        <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+        </svg>
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="sidebar-menu">
+        <li>
+            <a href="/dashboard" class="sidebar-link{{if eq .isActive "/dashboard"}} is-active{{end}}">
+            <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Início</span>
+            </a>
+        </li>
+        <li>
+            <a href="/transactions" class="sidebar-link{{if eq .isActive "/transactions"}} is-active{{end}}">
+            <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="m16 3 4 4-4 4"></path>
+                <path d="M20 7H4"></path>
+                <path d="m8 21-4-4 4-4"></path>
+                <path d="M4 17h16"></path>
+            </svg>
+            <span>Movimentações</span>
+            </a>
+        </li>
+        <li>
+            <a href="/budgets" class="sidebar-link{{if eq .isActive "/budgets"}} is-active{{end}}">
+            <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path
+                d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+                ></path>
+                <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+            </svg>
+            <span>Orçamentos</span>
+            </a>
+        </li>
+        <li>
+            <a href="/reports" class="sidebar-link{{if eq .isActive "/reports"}} is-active{{end}}">
+            <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path d="M3 3v18h18"></path>
+                <path d="M18 17V9"></path>
+                <path d="M13 17V5"></path>
+                <path d="M8 17v-3"></path>
+            </svg>
+            <span>Relatórios</span>
+            </a>
+        </li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+        <li>
+            <a href="/settings" class="sidebar-link{{if eq .isActive "/settings"}} is-active{{end}}">
+            <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+            >
+                <path
+                d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"
+                ></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>Configurações</span>
+            </a>
+        </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="/settings" class="sidebar-user-card">
+        <img
+            src="uploads/profile.jpg"
+            alt="Foto de perfil de Maria Silva"
+            class="avatar avatar-sm"
+            width="38"
+            height="38"
+        />
+        <div class="sidebar-user-info">
+            <span class="sidebar-user-name">Maria Silva</span>
+            <span class="sidebar-user-role">Conta pessoal</span>
+        </div>
+        </a>
+        <a href="/" class="sidebar-link sidebar-logout">
+        <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" x2="9" y1="12" y2="12"></line>
+        </svg>
+        <span>Terminar Sessão</span>
+        </a>
+    </div>
+    </aside>
+
+{{ end }}

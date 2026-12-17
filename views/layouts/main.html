@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <!-- Basic Metadata -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="language" content="pt-AO">
+    <meta name="author" content="Konta">
+    <meta name="description" content="Gere as suas finanças pessoais com facilidade. Controle despesas, receitas, orçamentos e acompanhe o seu dinheiro numa única aplicação.">
+    <meta name="keywords" content="Konta, gestão financeira, finanças pessoais, controlo de despesas, controlo de receitas, orçamento pessoal, Kwanza, Angola">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#16865D">
+
+    <!-- Page Title -->
+    <title>Início | Konta — Gestão de Finanças Pessoais</title>
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Konta">
+    <meta property="og:title" content="Konta — Gestão de Finanças Pessoais">
+    <meta property="og:description" content="Controle as suas despesas, receitas e orçamentos. Tenha uma visão clara das suas finanças pessoais com o Konta.">
+    <meta property="og:locale" content="pt_AO">
+    <meta property="og:image" content="/images/og-image.png">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Konta — Gestão de Finanças Pessoais">
+    <meta name="twitter:description" content="Organize as suas finanças pessoais, acompanhe despesas e controle o seu orçamento com o Konta.">
+    <meta name="twitter:image" content="/images/og-image.png">
+
+    <!-- PWA & Mobile -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Konta">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://example.com/">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- JavaScript -->
+    <script src="js/app.js" defer></script>
+</head>
+<body class="app-body" data-page="dashboard">
+    <div class="app-shell">
+        <div class="sidebar-backdrop" data-sidebar-close aria-hidden="true"></div>
+
+        {{ template "sidebar" .}}
+
+        <div class="app-workspace">
+            {{ template "header" .}}
+            <main class="main-content" id="main-content">
+                {{ template "content" .}}
+            </main>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,669 @@
+{{ define "content" }}
+<!-- Secção de Boas-vindas -->
+<section class="dashboard-hero" aria-label="Resumo pessoal">
+  <div class="dashboard-hero-user">
+    <img
+      src="uploads/profile.jpg"
+      alt="Maria Silva"
+      class="avatar avatar-lg"
+      width="64"
+      height="64"
+    />
+    <div class="dashboard-hero-text">
+      <h1 class="dashboard-greeting">Bom dia, Suzana Barros!</h1>
+      <p class="dashboard-subtitle">Aqui está o resumo das suas finanças.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-hero-actions">
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-modal-open="transaction-modal"
+    >
+      <svg
+        class="icon icon-sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14"></path>
+        <path d="M12 5v14"></path>
+      </svg>
+      <span>Nova Movimentação</span>
+    </button>
+  </div>
+</section>
+
+<!-- Cartão de Saldo em Destaque (Visível apenas em Mobile) -->
+<section class="mobile-balance-hero" aria-label="Saldo em destaque">
+  <div class="mobile-balance-top">
+    <div class="mobile-balance-label-group">
+      <span class="mobile-balance-icon" aria-hidden="true">
+        <svg
+          class="icon icon-sm"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+          ></path>
+          <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+        </svg>
+      </span>
+      <span>Saldo Disponível</span>
+    </div>
+    <button
+      type="button"
+      class="icon-btn icon-btn-light balance-visibility-btn"
+      data-balance-toggle
+      aria-label="Ocultar ou mostrar saldo"
+      aria-pressed="false"
+    >
+      <svg
+        class="icon icon-eye-open"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <svg
+        class="icon icon-eye-closed"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+        <path
+          d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+        ></path>
+        <path
+          d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+        ></path>
+        <line x1="2" x2="22" y1="2" y2="22"></line>
+      </svg>
+    </button>
+  </div>
+  <div
+    class="mobile-balance-value tabular-nums"
+    data-sensitive-value="0 Kz"
+  >
+    0 Kz
+  </div>
+  <div class="mobile-balance-trend">
+    <svg
+      class="icon icon-xs"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+    <span class="tabular-nums">0% este mês</span>
+  </div>
+</section>
+
+<!-- Cartões de Resumo Financeiro -->
+<section class="summary-grid" aria-label="Indicadores financeiros">
+  <article class="summary-card summary-card-balance">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-balance" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+            ></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Saldo Disponível</span>
+      </div>
+      <button
+        type="button"
+        class="icon-btn icon-btn-ghost balance-visibility-btn"
+        data-balance-toggle
+        aria-label="Ocultar ou mostrar saldo"
+        aria-pressed="false"
+      >
+        <svg
+          class="icon icon-eye-open"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <svg
+          class="icon icon-eye-closed"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+          <path
+            d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+          ></path>
+          <path
+            d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+          ></path>
+          <line x1="2" x2="22" y1="2" y2="22"></line>
+        </svg>
+      </button>
+    </div>
+    <div
+      class="summary-card-value tabular-nums"
+      data-sensitive-value="0 Kz"
+    >
+      0 Kz
+    </div>
+    <div class="summary-card-trend trend-up">
+      <svg
+        class="icon icon-xs"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
+      <span class="tabular-nums">0%</span>
+    </div>
+  </article>
+
+  <article class="summary-card summary-card-income">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-income" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 19V5"></path>
+            <path d="m5 12 7-7 7 7"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Receitas do Mês</span>
+      </div>
+    </div>
+    <div class="summary-card-value tabular-nums">0 Kz</div>
+    <div class="summary-card-trend trend-up">
+      <svg
+        class="icon icon-xs"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 19V5"></path>
+        <path d="m5 12 7-7 7 7"></path>
+      </svg>
+      <span class="tabular-nums">0%</span>
+    </div>
+  </article>
+
+  <article class="summary-card summary-card-expense">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-expense" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Despesas do Mês</span>
+      </div>
+    </div>
+    <div class="summary-card-value tabular-nums">0 Kz</div>
+    <div class="summary-card-trend trend-down">
+      <svg
+        class="icon icon-xs"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 5v14"></path>
+        <path d="m19 12-7 7-7-7"></path>
+      </svg>
+      <span class="tabular-nums">0%</span>
+    </div>
+  </article>
+</section>
+
+<!-- Grelha Principal: Despesas por Categoria e Últimas Movimentações -->
+<section class="dashboard-grid" aria-label="Análise e movimentações recentes">
+  <!-- Gráfico Donut de Despesas por Categoria -->
+  <article class="card chart-card">
+    <div class="card-header">
+      <h2 class="card-title">Despesas por Categoria</h2>
+      <div class="card-header-action">
+        <label for="dashboard-period-select" class="sr-only">Período</label>
+        <select
+          id="dashboard-period-select"
+          class="select-compact"
+          data-period-filter
+        >
+          <option value="month" selected>Este Mês</option>
+          <option value="last-month">Mês Anterior</option>
+          <option value="quarter">Últimos 3 Meses</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="donut-layout">
+      <div class="donut-visual">
+        <svg
+          class="donut-svg"
+          viewBox="0 0 180 180"
+          role="img"
+          aria-label="Gráfico circular de despesas por categoria totalizando 0 Kz"
+        >
+          <circle
+            class="donut-track"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+          ></circle>
+          <circle
+            class="donut-segment seg-food"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-transport"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-home"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-health"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-others"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+        </svg>
+        <div class="donut-center">
+          <span class="donut-total tabular-nums">0,00</span>
+          <span class="donut-unit">Kz</span>
+        </div>
+      </div>
+
+      <ul class="category-legend">
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-food" aria-hidden="true">
+              <svg
+                class="icon icon-xs"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+                <path d="M7 2v20"></path>
+                <path
+                  d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"
+                ></path>
+              </svg>
+            </span>
+            <span class="legend-name">Alimentação</span>
+          </div>
+          <span class="legend-percent tabular-nums">0%</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-transport" aria-hidden="true">
+              <svg
+                class="icon icon-xs"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M8 6v6"></path>
+                <path d="M15 6v6"></path>
+                <path d="M2 12h19.6"></path>
+                <path
+                  d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"
+                ></path>
+                <circle cx="7" cy="18" r="2"></circle>
+                <circle cx="16" cy="18" r="2"></circle>
+              </svg>
+            </span>
+            <span class="legend-name">Transporte</span>
+          </div>
+          <span class="legend-percent tabular-nums">0%</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-home" aria-hidden="true">
+              <svg
+                class="icon icon-xs"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </span>
+            <span class="legend-name">Casa</span>
+          </div>
+          <span class="legend-percent tabular-nums">0%</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-health" aria-hidden="true">
+              <svg
+                class="icon icon-xs"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                ></path>
+              </svg>
+            </span>
+            <span class="legend-name">Saúde</span>
+          </div>
+          <span class="legend-percent tabular-nums">0%</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-others" aria-hidden="true">
+              <svg
+                class="icon icon-xs"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="1"></circle>
+                <circle cx="19" cy="12" r="1"></circle>
+                <circle cx="5" cy="12" r="1"></circle>
+              </svg>
+            </span>
+            <span class="legend-name">Outros</span>
+          </div>
+          <span class="legend-percent tabular-nums">0%</span>
+        </li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Lista de Últimas Movimentações -->
+  <article class="card transactions-card">
+    <div class="card-header">
+      <h2 class="card-title">Últimas Movimentações</h2>
+      <a href="transactions.html" class="link-action">
+        <span>Ver todas</span>
+        <svg
+          class="icon icon-xs"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="tx-list">
+      <li class="tx-item" data-tx-type="income" data-tx-category="income">
+        <div class="tx-item-main">
+          <span class="cat-icon cat-icon-income" aria-hidden="true">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m8 11 4 4 4-4"></path>
+              <path
+                d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"
+              ></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Salário</span>
+            <span class="tx-item-meta">Banco BAI</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-income tabular-nums">0 Kz</span>
+          <span class="tx-date tabular-nums">10/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item" data-tx-type="expense" data-tx-category="food">
+        <div class="tx-item-main">
+          <span class="cat-icon cat-icon-food" aria-hidden="true">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              ></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Compras no Candando</span>
+            <span class="tx-item-meta">Alimentação</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          <span class="tx-date tabular-nums">14/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item" data-tx-type="expense" data-tx-category="home">
+        <div class="tx-item-main">
+          <span class="cat-icon cat-icon-home" aria-hidden="true">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Pagamento de energia</span>
+            <span class="tx-item-meta">Casa · ENDE</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          <span class="tx-date tabular-nums">15/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item" data-tx-type="expense" data-tx-category="transport">
+        <div class="tx-item-main">
+          <span class="cat-icon cat-icon-transport" aria-hidden="true">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M8 6v6"></path>
+              <path d="M15 6v6"></path>
+              <path d="M2 12h19.6"></path>
+              <path
+                d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"
+              ></path>
+              <circle cx="7" cy="18" r="2"></circle>
+              <circle cx="16" cy="18" r="2"></circle>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Transporte</span>
+            <span class="tx-item-meta">Táxi · Luanda</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          <span class="tx-date tabular-nums">16/12/2026</span>
+        </div>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<!-- Botão Rápido Mobile -->
+<div class="mobile-cta-wrap">
+  <button
+    type="button"
+    class="btn btn-primary btn-full"
+    data-modal-open="transaction-modal"
+  >
+    <svg
+      class="icon icon-sm"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 12h14"></path>
+      <path d="M12 5v14"></path>
+    </svg>
+    <span>Nova Movimentação</span>
+  </button>
+</div>
+{{ end }}

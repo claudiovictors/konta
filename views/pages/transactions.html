@@ -1,0 +1,768 @@
+{{ define "content" }}
+
+<section class="page-header">
+  <div class="page-header-text">
+    <h1 class="page-title">Movimentações</h1>
+    <p class="page-description">
+      Consulte, filtre e gira todas as suas receitas e despesas.
+    </p>
+  </div>
+  <div class="page-header-actions">
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-modal-open="transaction-modal"
+    >
+      <svg
+        class="icon icon-sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14"></path>
+        <path d="M12 5v14"></path>
+      </svg>
+      <span>Adicionar Movimentação</span>
+    </button>
+  </div>
+</section>
+
+<!-- Barra de Filtros -->
+<section class="card filter-card" aria-label="Filtros de movimentações">
+  <div class="filter-bar">
+    <div class="filter-search">
+      <svg
+        class="icon search-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        id="tx-search"
+        class="form-input form-input-search"
+        placeholder="Pesquisar por descrição ou banco..."
+        data-tx-filter-search
+        aria-label="Pesquisar movimentações"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <div class="segmented-tabs" role="tablist" aria-label="Filtrar por tipo">
+        <button
+          type="button"
+          class="segmented-tab is-active"
+          data-tx-type-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          Todos
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-tx-type-filter="income"
+          role="tab"
+          aria-selected="false"
+        >
+          Receitas
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-tx-type-filter="expense"
+          role="tab"
+          aria-selected="false"
+        >
+          Despesas
+        </button>
+      </div>
+
+      <div class="filter-select-group">
+        <label for="tx-filter-category" class="sr-only">Categoria</label>
+        <select
+          id="tx-filter-category"
+          class="form-select form-select-sm"
+          data-tx-filter-category
+        >
+          <option value="all">Todas as categorias</option>
+          <option value="income">Receita</option>
+          <option value="food">Alimentação</option>
+          <option value="transport">Transporte</option>
+          <option value="home">Casa</option>
+          <option value="health">Saúde</option>
+          <option value="others">Outros</option>
+        </select>
+      </div>
+
+      <div class="filter-select-group">
+        <label for="tx-filter-date" class="sr-only">Data</label>
+        <input
+          type="date"
+          id="tx-filter-date"
+          class="form-input form-input-sm"
+          data-tx-filter-date
+          aria-label="Filtrar por data"
+        />
+      </div>
+
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-tx-filter-reset
+      >
+        Limpar
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Tabela (Desktop/Tablet) e Cartões (Mobile) -->
+<section class="card table-card" aria-label="Histórico de movimentações">
+  <div class="table-responsive">
+    <table class="tx-table" id="transactions-table">
+      <thead>
+        <tr>
+          <th scope="col">Descrição</th>
+          <th scope="col">Categoria</th>
+          <th scope="col">Conta</th>
+          <th scope="col">Data</th>
+          <th scope="col" class="th-right">Valor</th>
+          <th scope="col" class="th-actions">Acções</th>
+        </tr>
+      </thead>
+      <tbody id="tx-table-body">
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="expense"
+          data-tx-category="food"
+          data-tx-date="2026-12-16"
+          data-tx-search-text="compras no supermercado alimentação banco bai"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-food"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="8" cy="21" r="1"></circle>
+                  <circle cx="19" cy="21" r="1"></circle>
+                  <path
+                    d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+                  ></path>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Compras no supermercado</span>
+                <span class="tx-row-mobile-meta">Alimentação · 16/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria">
+            <span class="tx-row-meta">Alimentação</span>
+          </td>
+          <td data-label="Conta"><span class="tx-row-meta">Banco BAI</span></td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">16/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Compras no supermercado"
+                data-tx-amount="15.000"
+                data-tx-category="food"
+                data-tx-type="expense"
+                data-tx-date="2026-12-16"
+                data-tx-account="Banco BAI"
+                aria-label="Editar Compras no supermercado"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Compras no supermercado"
+                aria-label="Eliminar Compras no supermercado"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="expense"
+          data-tx-category="transport"
+          data-tx-date="2026-12-15"
+          data-tx-search-text="transporte dinheiro táxi luanda"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-transport"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M8 6v6"></path>
+                  <path d="M15 6v6"></path>
+                  <path d="M2 12h19.6"></path>
+                  <path
+                    d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"
+                  ></path>
+                  <circle cx="7" cy="18" r="2"></circle>
+                  <circle cx="16" cy="18" r="2"></circle>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Transporte</span>
+                <span class="tx-row-mobile-meta">Transporte · 15/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria">
+            <span class="tx-row-meta">Transporte</span>
+          </td>
+          <td data-label="Conta"><span class="tx-row-meta">Dinheiro</span></td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">15/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Transporte"
+                data-tx-amount="5.000"
+                data-tx-category="transport"
+                data-tx-type="expense"
+                data-tx-date="2026-12-15"
+                data-tx-account="Dinheiro"
+                aria-label="Editar Transporte"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Transporte"
+                aria-label="Eliminar Transporte"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="income"
+          data-tx-category="income"
+          data-tx-date="2026-12-10"
+          data-tx-search-text="salário receita banco bai"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-income"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12"></path>
+                  <path d="m8 11 4 4 4-4"></path>
+                  <path
+                    d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"
+                  ></path>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Salário</span>
+                <span class="tx-row-mobile-meta">Receita · 10/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria">
+            <span class="tx-row-meta">Receita</span>
+          </td>
+          <td data-label="Conta"><span class="tx-row-meta">Banco BAI</span></td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">10/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-income tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Salário"
+                data-tx-amount="250.000"
+                data-tx-category="income"
+                data-tx-type="income"
+                data-tx-date="2026-12-10"
+                data-tx-account="Banco BAI"
+                aria-label="Editar Salário"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Salário"
+                aria-label="Eliminar Salário"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="expense"
+          data-tx-category="home"
+          data-tx-date="2026-12-09"
+          data-tx-search-text="pagamento de energia ende casa banco bfa"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-home"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Pagamento de energia</span>
+                <span class="tx-row-mobile-meta">Casa · 09/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria"><span class="tx-row-meta">Casa</span></td>
+          <td data-label="Conta"><span class="tx-row-meta">Banco BFA</span></td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">09/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Pagamento de energia"
+                data-tx-amount="8.500"
+                data-tx-category="home"
+                data-tx-type="expense"
+                data-tx-date="2026-12-09"
+                data-tx-account="Banco BFA"
+                aria-label="Editar Pagamento de energia"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Pagamento de energia"
+                aria-label="Eliminar Pagamento de energia"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="expense"
+          data-tx-category="others"
+          data-tx-date="2026-12-08"
+          data-tx-search-text="recarga unitel outros banco millennium atlântico"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-others"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Recarga Unitel</span>
+                <span class="tx-row-mobile-meta">Outros · 08/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria">
+            <span class="tx-row-meta">Outros</span>
+          </td>
+          <td data-label="Conta">
+            <span class="tx-row-meta">Millennium Atlântico</span>
+          </td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">08/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-expense tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Recarga Unitel"
+                data-tx-amount="2.500"
+                data-tx-category="others"
+                data-tx-type="expense"
+                data-tx-date="2026-12-08"
+                data-tx-account="Banco Millennium Atlântico"
+                aria-label="Editar Recarga Unitel"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Recarga Unitel"
+                aria-label="Eliminar Recarga Unitel"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr
+          class="tx-row"
+          data-tx-row
+          data-tx-type="income"
+          data-tx-category="income"
+          data-tx-date="2026-12-05"
+          data-tx-search-text="transferência bancária receita banco bfa"
+        >
+          <td data-label="Descrição">
+            <div class="tx-cell-desc">
+              <span
+                class="cat-icon cat-icon-sm cat-icon-income"
+                aria-hidden="true"
+              >
+                <svg
+                  class="icon icon-sm"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12"></path>
+                  <path d="m8 11 4 4 4-4"></path>
+                  <path
+                    d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"
+                  ></path>
+                </svg>
+              </span>
+              <div>
+                <span class="tx-row-title">Transferência bancária</span>
+                <span class="tx-row-mobile-meta">Receita · 05/12/2026</span>
+              </div>
+            </div>
+          </td>
+          <td data-label="Categoria">
+            <span class="tx-row-meta">Receita</span>
+          </td>
+          <td data-label="Conta"><span class="tx-row-meta">Banco BFA</span></td>
+          <td data-label="Data">
+            <span class="tx-row-date tabular-nums">05/12/2026</span>
+          </td>
+          <td data-label="Valor" class="td-right">
+            <span class="tx-amount is-income tabular-nums">0 Kz</span>
+          </td>
+          <td data-label="Acções" class="td-actions">
+            <div class="row-actions">
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm"
+                data-tx-edit
+                data-tx-title="Transferência bancária"
+                data-tx-amount="100.000"
+                data-tx-category="income"
+                data-tx-type="income"
+                data-tx-date="2026-12-05"
+                data-tx-account="Banco BFA"
+                aria-label="Editar Transferência bancária"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"
+                  ></path>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="icon-btn icon-btn-sm icon-btn-danger"
+                data-tx-delete="Transferência bancária"
+                aria-label="Eliminar Transferência bancária"
+              >
+                <svg
+                  class="icon icon-xs"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 6h18"></path>
+                  <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                  <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Estado Vazio -->
+  <div class="empty-state" id="tx-empty-state" hidden>
+    <div class="empty-state-icon" aria-hidden="true">
+      <svg
+        class="icon icon-lg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+    </div>
+    <h3 class="empty-state-title">Nenhuma movimentação encontrada</h3>
+    <p class="empty-state-text">
+      Não existem registos que correspondam aos filtros aplicados.
+    </p>
+    <div class="empty-state-actions">
+      <button type="button" class="btn btn-secondary" data-tx-filter-reset>
+        Limpar filtros
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary"
+        data-modal-open="transaction-modal"
+      >
+        Nova Movimentação
+      </button>
+    </div>
+  </div>
+</section>
+
+{{ end }}

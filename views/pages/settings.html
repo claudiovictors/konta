@@ -1,0 +1,369 @@
+{{ define "content" }}
+<section class="page-header">
+  <div class="page-header-text">
+    <h1 class="page-title">Configurações</h1>
+    <p class="page-description">
+      Gira o seu perfil, preferências de visualização e segurança da conta.
+    </p>
+  </div>
+</section>
+
+<div class="settings-stack">
+  <!-- Perfil -->
+  <section
+    class="card settings-card"
+    aria-labelledby="settings-profile-heading"
+  >
+    <div class="settings-card-header">
+      <h2 class="card-title" id="settings-profile-heading">Perfil</h2>
+    </div>
+
+    <form
+      class="settings-form"
+      action="/settings"
+      method="post"
+      data-ui-form="profile"
+    >
+      <div class="settings-profile-row">
+        <img
+          src="uploads/profile.jpg"
+          alt="Foto de perfil de Maria Silva"
+          class="avatar avatar-lg"
+          width="64"
+          height="64"
+        />
+        <div class="settings-profile-meta">
+          <strong class="settings-profile-name">Maria Silva</strong>
+          <span class="settings-profile-email">maria@konta.ao</span>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="profile-name" class="form-label">Nome completo</label>
+          <input
+            type="text"
+            id="profile-name"
+            name="full_name"
+            class="form-input"
+            value="Maria Silva"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="profile-email" class="form-label"
+            >Endereço de e-mail</label
+          >
+          <input
+            type="email"
+            id="profile-email"
+            name="email"
+            class="form-input"
+            value="maria@konta.ao"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button type="submit" class="btn btn-primary">
+          Guardar alterações
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Preferências -->
+  <section class="card settings-card" aria-labelledby="settings-prefs-heading">
+    <div class="settings-card-header">
+      <h2 class="card-title" id="settings-prefs-heading">Preferências</h2>
+    </div>
+
+    <div class="settings-list">
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Moeda principal</span>
+          <span class="settings-row-desc"
+            >Valores apresentados em Kwanza angolano</span
+          >
+        </div>
+        <div class="settings-row-control">
+          <select
+            id="pref-currency"
+            class="form-select form-select-sm"
+            aria-label="Moeda principal"
+            data-pref-select="Moeda"
+          >
+            <option value="AOA" selected>Kwanza (Kz)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Idioma</span>
+          <span class="settings-row-desc">Português de Angola (pt-AO)</span>
+        </div>
+        <div class="settings-row-control">
+          <select
+            id="pref-language"
+            class="form-select form-select-sm"
+            aria-label="Idioma"
+            data-pref-select="Idioma"
+          >
+            <option value="pt-AO" selected>Português (Angola)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Tema da aplicação</span>
+          <span class="settings-row-desc"
+            >Escolha entre modo claro ou escuro</span
+          >
+        </div>
+        <div class="settings-row-control">
+          <div
+            class="segmented-tabs"
+            role="group"
+            aria-label="Tema da aplicação"
+          >
+            <button
+              type="button"
+              class="segmented-tab is-active"
+              data-theme-choice="light"
+            >
+              Claro
+            </button>
+            <button
+              type="button"
+              class="segmented-tab"
+              data-theme-choice="dark"
+            >
+              Escuro
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Formato de data</span>
+          <span class="settings-row-desc"
+            >Padrão utilizado em todo o sistema</span
+          >
+        </div>
+        <div class="settings-row-control">
+          <select
+            id="pref-date-format"
+            class="form-select form-select-sm"
+            aria-label="Formato de data"
+            data-pref-select="Formato de data"
+          >
+            <option value="DD/MM/YYYY" selected>DD/MM/AAAA</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aplicação e Segurança -->
+  <section class="card settings-card" aria-labelledby="settings-app-heading">
+    <div class="settings-card-header">
+      <h2 class="card-title" id="settings-app-heading">
+        Aplicação e Segurança
+      </h2>
+    </div>
+
+    <div class="settings-list">
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Notificações de orçamento</span>
+          <span class="settings-row-desc"
+            >Receber alertas quando atingir 0% do limite mensal</span
+          >
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            checked
+            data-ui-switch="Notificações de orçamento"
+          />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Privacidade do saldo</span>
+          <span class="settings-row-desc"
+            >Ocultar o saldo disponível ao abrir a aplicação</span
+          >
+        </div>
+        <label class="switch">
+          <input type="checkbox" data-privacy-default-switch />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="settings-divider"></div>
+
+    <form
+      class="settings-form"
+      action="/settings"
+      method="post"
+      data-ui-form="password"
+    >
+      <h3 class="settings-subheading">Alterar palavra-passe</h3>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label for="current-password" class="form-label"
+            >Palavra-passe actual</label
+          >
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="current-password"
+              name="current_password"
+              class="form-input"
+              placeholder="••••••••"
+              required
+            />
+            <button
+              type="button"
+              class="icon-btn icon-btn-ghost password-toggle-btn"
+              data-password-toggle
+              aria-label="Mostrar ou ocultar palavra-passe"
+            >
+              <svg
+                class="icon icon-sm icon-eye-open"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg
+                class="icon icon-sm icon-eye-closed"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path
+                  d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+                ></path>
+                <path
+                  d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+                ></path>
+                <line x1="2" x2="22" y1="2" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="new-password" class="form-label"
+            >Nova palavra-passe</label
+          >
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="new-password"
+              name="new_password"
+              class="form-input"
+              placeholder="Mínimo 8 caracteres"
+              required
+            />
+            <button
+              type="button"
+              class="icon-btn icon-btn-ghost password-toggle-btn"
+              data-password-toggle
+              aria-label="Mostrar ou ocultar nova palavra-passe"
+            >
+              <svg
+                class="icon icon-sm icon-eye-open"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg
+                class="icon icon-sm icon-eye-closed"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+                <path
+                  d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+                ></path>
+                <path
+                  d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+                ></path>
+                <line x1="2" x2="22" y1="2" y2="22"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-actions">
+        <button type="submit" class="btn btn-secondary">
+          Actualizar palavra-passe
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Conta / Sair -->
+  <section
+    class="card settings-card settings-card-logout"
+    aria-label="Sessão da conta"
+  >
+    <div class="settings-logout-row">
+      <div>
+        <h2 class="card-title">Conta</h2>
+        <p class="settings-row-desc">
+          Terminar a sessão actual neste dispositivo.
+        </p>
+      </div>
+      <a href="/" class="btn btn-danger-soft">
+        <svg
+          class="icon icon-sm"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" x2="9" y1="12" y2="12"></line>
+        </svg>
+        <span>Sair da Conta</span>
+      </a>
+    </div>
+  </section>
+</div>
+{{ end }}

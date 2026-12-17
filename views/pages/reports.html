@@ -1,0 +1,340 @@
+{{ define "content" }}
+<section class="page-header">
+  <div class="page-header-text">
+    <h1 class="page-title">Relatórios</h1>
+    <p class="page-description">
+      Análise mensal das suas receitas, despesas e evolução financeira.
+    </p>
+  </div>
+  <div class="page-header-actions">
+    <label for="report-month-select" class="sr-only">Seleccionar mês</label>
+    <select id="report-month-select" class="form-select" data-report-month>
+      <option value="2026-12" selected>Dezembro 2026</option>
+      <option value="2026-11">Novembro 2026</option>
+      <option value="2026-10">Outubro 2026</option>
+    </select>
+  </div>
+</section>
+
+<!-- Indicadores do Período -->
+<section class="reports-kpi-grid" aria-label="Resumo financeiro do período">
+  <article class="card kpi-card">
+    <span class="kpi-label">Receitas Totais</span>
+    <strong class="kpi-value is-income tabular-nums">0 Kz</strong>
+    <span class="kpi-note">0 depósitos registados</span>
+  </article>
+
+  <article class="card kpi-card">
+    <span class="kpi-label">Despesas Totais</span>
+    <strong class="kpi-value is-expense tabular-nums">0 Kz</strong>
+    <span class="kpi-note">0 categorias activas</span>
+  </article>
+
+  <article class="card kpi-card">
+    <span class="kpi-label">Poupança Líquida</span>
+    <strong class="kpi-value tabular-nums">0 Kz</strong>
+    <span class="kpi-note">0% das receitas poupadas</span>
+  </article>
+
+  <article class="card kpi-card">
+    <span class="kpi-label">Maior Categoria de Gasto</span>
+    <strong class="kpi-value">Alimentação</strong>
+    <span class="kpi-note tabular-nums">0 Kz (0% do total)</span>
+  </article>
+</section>
+
+<!-- Gráficos Receitas vs Despesas e Categorias -->
+<section class="reports-grid" aria-label="Gráficos financeiros">
+  <article class="card chart-card">
+    <div class="card-header">
+      <h2 class="card-title">Receitas vs Despesas</h2>
+      <div class="chart-inline-legend">
+        <span class="inline-legend-item">
+          <span class="legend-swatch swatch-income" aria-hidden="true"></span>
+          <span>Receitas</span>
+        </span>
+        <span class="inline-legend-item">
+          <span class="legend-swatch swatch-expense" aria-hidden="true"></span>
+          <span>Despesas</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="bar-chart-wrap">
+      <div class="bar-chart-grid">
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Julho Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Julho Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Jul</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Agosto Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Agosto Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Ago</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Setembro Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Setembro Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Set</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Outubro Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Outubro Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Out</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Novembro Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Novembro Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Nov</span>
+        </div>
+        <div class="bar-group is-current">
+          <div class="bar-pair">
+            <div
+              class="bar-col bar-income"
+              style="height: 0%"
+              title="Dezembro Receitas: 0 Kz"
+            ></div>
+            <div
+              class="bar-col bar-expense"
+              style="height: 0%"
+              title="Dezembro Despesas: 0 Kz"
+            ></div>
+          </div>
+          <span class="bar-label">Dez</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="card chart-card">
+    <div class="card-header">
+      <h2 class="card-title">Despesas por Categoria</h2>
+    </div>
+
+    <div class="donut-layout">
+      <div class="donut-visual">
+        <svg
+          class="donut-svg"
+          viewBox="0 0 180 180"
+          role="img"
+          aria-label="Distribuição de despesas por categoria"
+        >
+          <circle
+            class="donut-track"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+          ></circle>
+          <circle
+            class="donut-segment seg-food"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-transport"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-home"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-health"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+          <circle
+            class="donut-segment seg-others"
+            cx="90"
+            cy="90"
+            r="64"
+            fill="none"
+            stroke-width="28"
+            stroke-dasharray="0 402.12"
+            stroke-dashoffset="0"
+          ></circle>
+        </svg>
+        <div class="donut-center">
+          <span class="donut-total tabular-nums">0</span>
+          <span class="donut-unit">Kz</span>
+        </div>
+      </div>
+
+      <ul class="category-legend">
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-food" aria-hidden="true"></span>
+            <span class="legend-name">Alimentação</span>
+          </div>
+          <span class="legend-percent tabular-nums">0 Kz</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span
+              class="cat-badge cat-badge-transport"
+              aria-hidden="true"
+            ></span>
+            <span class="legend-name">Transporte</span>
+          </div>
+          <span class="legend-percent tabular-nums">0 Kz</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-home" aria-hidden="true"></span>
+            <span class="legend-name">Casa</span>
+          </div>
+          <span class="legend-percent tabular-nums">0 Kz</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-health" aria-hidden="true"></span>
+            <span class="legend-name">Saúde</span>
+          </div>
+          <span class="legend-percent tabular-nums">0 Kz</span>
+        </li>
+        <li class="legend-item">
+          <div class="legend-label-group">
+            <span class="cat-badge cat-badge-others" aria-hidden="true"></span>
+            <span class="legend-name">Outros</span>
+          </div>
+          <span class="legend-percent tabular-nums">0 Kz</span>
+        </li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<!-- Tendência Mensal -->
+<section class="card trend-card" aria-label="Tendência mensal de gastos">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Tendência Mensal de Gastos</h2>
+      <p class="card-subtitle">
+        Evolução das despesas ao longo dos últimos 6 meses
+      </p>
+    </div>
+    <span class="trend-summary-note tabular-nums">Média: 0 Kz / mês</span>
+  </div>
+
+  <div class="line-chart-wrap">
+    <svg
+      class="line-chart-svg"
+      viewBox="0 0 680 190"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label="Linha de tendência mensal de gastos de Julho a Dezembro"
+    >
+      <defs>
+        <linearGradient id="trendAreaFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#16865D" stop-opacity="0.18"></stop>
+          <stop offset="100%" stop-color="#16865D" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <line class="chart-grid-line" x1="20" y1="35" x2="660" y2="35"></line>
+      <line class="chart-grid-line" x1="20" y1="85" x2="660" y2="85"></line>
+      <line class="chart-grid-line" x1="20" y1="135" x2="660" y2="135"></line>
+      <path
+        d="M40 155 L164 155 L288 155 L412 155 L536 155 L640 155 L640 155 L40 155 Z"
+        fill="url(#trendAreaFill)"
+      ></path>
+      <path
+        class="trend-line-path"
+        d="M40 155 L164 155 L288 155 L412 155 L536 155 L640 155"
+        fill="none"
+        stroke-width="3"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      ></path>
+      <circle class="trend-point" cx="40" cy="155" r="5"></circle>
+      <circle class="trend-point" cx="164" cy="155" r="5"></circle>
+      <circle class="trend-point" cx="288" cy="155" r="5"></circle>
+      <circle class="trend-point" cx="412" cy="155" r="5"></circle>
+      <circle class="trend-point" cx="536" cy="155" r="5"></circle>
+      <circle class="trend-point is-active" cx="640" cy="155" r="6"></circle>
+    </svg>
+
+    <div class="line-chart-labels">
+      <span>Jul · 0</span>
+      <span>Ago · 0</span>
+      <span>Set · 0</span>
+      <span>Out · 0</span>
+      <span>Nov · 0</span>
+      <span>Dez · 0</span>
+    </div>
+  </div>
+</section>
+{{ end }}
