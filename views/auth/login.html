@@ -14,14 +14,12 @@
   <body class="auth-body">
     <main class="auth-layout">
       <section class="auth-card auth-card-login" aria-labelledby="login-heading">
+        <img class="auth-logo" src="/logo.svg" alt="Konta" />
         <h1 class="auth-title" id="login-heading">Entrar na sua conta</h1>
 
-        <div class="auth-security-notice">
-          Detectámos uma atividade potencialmente suspeita nesta conta. Para proteger a sua conta,
-          pedimos que altere a palavra-passe caso tenha sido usada noutra conta.
-        </div>
+        <div class="auth-security-notice"></div>
 
-        <form class="auth-form" action="#" method="post" data-ui-form="login">
+        <form class="auth-form" action="#" method="post">
           <div class="form-group">
             <label for="login-email" class="form-label">E-mail</label>
             <input
@@ -85,5 +83,7 @@
         </div>
       </section>
     </main>
+
+    <script src="/js/auth/login.js"></script>
   </body>
 </html>

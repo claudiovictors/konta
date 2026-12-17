@@ -1,6 +1,11 @@
 package controllers
 
-import latte "github.com/claudiovictors/lattego"
+import (
+	"time"
+
+	latte "github.com/claudiovictors/lattego"
+	"github.com/claudiovictorsd/konta/src/utils"
+)
 
 type TransitionController struct {
 }
@@ -14,5 +19,7 @@ func (h *TransitionController) Index(c *latte.Ctx) error {
 	return c.Render("pages/transactions", latte.M{
 		"title":    "Movimentações | Konta",
 		"isActive": isActive,
+		"data": c.Get("user"),
+		"now": utils.FormatDate(time.Now()),
 	})
 }

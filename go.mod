@@ -5,6 +5,7 @@ go 1.26.8
 require (
 	github.com/claudiovictors/lattego v1.0.12
 	github.com/go-sql-driver/mysql v1.11.0
+	golang.org/x/crypto v0.62.0
 )
 
 require (

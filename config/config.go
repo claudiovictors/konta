@@ -14,7 +14,7 @@ type AppConfig struct {
 }
 
 type DatabaseConfig struct {
-	Driver    string       `toml:"mysql"`
+	Driver    string       `toml:"driver"`
 	HostName  string       `toml:"host"`
 	Port      int          `toml:"port"`
 	Username  string       `toml:"username"`
@@ -33,10 +33,10 @@ type DBPoolConfig struct {
 }
 
 type SessionConfig struct {
-	Secret     string `toml:"secret"`
-	CookieName string `toml:"cookie_name"`
-	MaxAge     int    `toml:"max_age_hours"`
-	HTTPOnly   bool   `toml:"http_only"`
-	Secure     bool   `toml:"secure"`
-	SameSite   bool   `toml:"same_site"`
+	Secret      string `toml:"secret"`
+	CookieName  string `toml:"cookie_name"`
+	MaxAgeHours int    `toml:"max_age_hours"`
+	HTTPOnly    bool   `toml:"http_only"`
+	Secure      bool   `toml:"secure"`
+	SameSite    string `toml:"same_site"`
 }

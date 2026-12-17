@@ -14,5 +14,6 @@ func (h *SettingsController) Index(c *latte.Ctx) error {
 	return c.Render("pages/settings", latte.M{
 		"title":    "Configurações | Konta",
 		"isActive": isActive,
+		"data": c.Get("user"),
 	})
 }

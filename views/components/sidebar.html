@@ -7,14 +7,7 @@
         class="brand-link"
         aria-label="Konta - Página inicial"
         >
-        <span class="brand-mark" aria-hidden="true">
-            <svg class="brand-svg" viewBox="0 0 32 32" fill="none">
-            <path
-                d="M23.5 3.01C18.8 8.8 14.5 14.5 12.6 18.6C11.9 20.1 13.4 21.1 14.8 19.9C18.6 16.5 24.0 12.6 29.59 9.66A15 15 0 1 1 23.5 3.01Z"
-                fill="currentColor"
-            />
-            </svg>
-        </span>
+        <img class="brand-logo" src="/logo.svg" alt="" aria-hidden="true" />
         <span class="brand-name">Konta</span>
         </a>
         <button
@@ -151,7 +144,7 @@
             height="38"
         />
         <div class="sidebar-user-info">
-            <span class="sidebar-user-name">Maria Silva</span>
+            <span class="sidebar-user-name">{{ .data.Name }}</span>
             <span class="sidebar-user-role">Conta pessoal</span>
         </div>
         </a>

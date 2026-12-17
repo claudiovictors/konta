@@ -33,8 +33,8 @@
           height="64"
         />
         <div class="settings-profile-meta">
-          <strong class="settings-profile-name">Maria Silva</strong>
-          <span class="settings-profile-email">maria@konta.ao</span>
+          <strong class="settings-profile-name">{{ .data.Name }}</strong>
+          <span class="settings-profile-email">{{ .data.Email }}</span>
         </div>
       </div>
 
@@ -46,7 +46,7 @@
             id="profile-name"
             name="full_name"
             class="form-input"
-            value="Maria Silva"
+            value="{{ .data.Name }}"
             required
           />
         </div>
@@ -60,7 +60,7 @@
             id="profile-email"
             name="email"
             class="form-input"
-            value="maria@konta.ao"
+            value="{{ .data.Email }}"
             required
           />
         </div>

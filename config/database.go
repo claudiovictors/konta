@@ -3,6 +3,7 @@ package config
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"time"
 
 	"github.com/go-sql-driver/mysql"
@@ -13,7 +14,7 @@ func (d *DatabaseConfig) Connect() (*sql.DB, error) {
 		User:      d.Username,
 		Passwd:    d.Password,
 		Net:       "tcp",
-		Addr:      d.HostName,
+		Addr:      fmt.Sprintf("%s:%d", d.HostName, d.Port),
 		DBName:    d.Dbname,
 		Collation: d.Charset,
 		ParseTime: d.ParseTime,

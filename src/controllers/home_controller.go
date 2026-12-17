@@ -1,6 +1,11 @@
 package controllers
 
-import latte "github.com/claudiovictors/lattego"
+import (
+	"time"
+
+	latte "github.com/claudiovictors/lattego"
+	"github.com/claudiovictorsd/konta/src/utils"
+)
 
 type HomeController struct {
 }
@@ -14,5 +19,8 @@ func (h *HomeController) Index(c *latte.Ctx) error {
 	return c.Render("pages/index", latte.M{
 		"title":    "Início | Konta — Gestor de Finanças",
 		"isActive": isActive,
+		"data": c.Get("user"),
+		"now": utils.FormatDate(time.Now()),
+		"greeting": utils.Greeting(),
 	})
 }
