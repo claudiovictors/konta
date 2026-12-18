@@ -30,6 +30,15 @@ func AuthMiddleware(db *sql.DB) latte.HandlerFunc {
 		}
 
 		c.Set("user", user)
+		avatar := "/uploads/default.jpeg"
+		var profileAvatar string
+		err = db.QueryRowContext(c.Context(), "SELECT avatar FROM profile WHERE user_id = ? ORDER BY id LIMIT 1", user.ID).Scan(&profileAvatar)
+		if err == nil && profileAvatar != "" {
+			avatar = profileAvatar
+		} else if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return c.Status(500).JSON(latte.M{"message": "Erro interno"})
+		}
+		c.Set("avatar", avatar)
 		return c.Next()
 	}
 }

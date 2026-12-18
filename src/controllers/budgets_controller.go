@@ -19,7 +19,8 @@ func (h *BudgetController) Index(c *latte.Ctx) error {
 	return c.Render("pages/budgets", latte.M{
 		"title":    "Orçamentos | Konta",
 		"isActive": isActive,
-		"data": c.Get("user"),
-		"now": utils.FormatDate(time.Now()),
+		"data":     c.Get("user"),
+		"avatar":   c.Get("avatar"),
+		"now":      utils.FormatDate(time.Now()),
 	})
 }

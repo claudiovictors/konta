@@ -20,18 +20,28 @@
 
     <form
       class="settings-form"
-      action="/settings"
+      action="/users/update"
       method="post"
-      data-ui-form="profile"
+      enctype="multipart/form-data"
     >
       <div class="settings-profile-row">
-        <img
-          src="uploads/profile.jpg"
-          alt="Foto de perfil de Maria Silva"
-          class="avatar avatar-lg"
-          width="64"
-          height="64"
-        />
+        <label for="avatar" class="settings-avatar-edit" title="Alterar foto de perfil">
+          <img
+            src="{{ if .avatar }}{{ .avatar }}{{ else }}/uploads/default.jpeg{{ end }}"
+            alt="{{ .data.Name }}"
+            class="avatar avatar-lg"
+            width="64"
+            height="64"
+          />
+          <span class="settings-avatar-edit-overlay" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 5.5h-5L8 7.5H5.5A2.5 2.5 0 0 0 3 10v6.5A2.5 2.5 0 0 0 5.5 19h13a2.5 2.5 0 0 0 2.5-2.5V10a2.5 2.5 0 0 0-2.5-2.5H16l-1.5-2Z"/>
+              <circle cx="12" cy="13" r="3.25"/>
+              <path d="M19 5v4M17 7h4"/>
+            </svg>
+          </span>
+        </label>
+        <input type="file" name="avatar" id="avatar" hidden>
         <div class="settings-profile-meta">
           <strong class="settings-profile-name">{{ .data.Name }}</strong>
           <span class="settings-profile-email">{{ .data.Email }}</span>
@@ -47,7 +57,6 @@
             name="full_name"
             class="form-input"
             value="{{ .data.Name }}"
-            required
           />
         </div>
 
@@ -56,12 +65,11 @@
             >Endereço de e-mail</label
           >
           <input
-            type="email"
+            type="text"
             id="profile-email"
             name="email"
             class="form-input"
             value="{{ .data.Email }}"
-            required
           />
         </div>
       </div>

@@ -17,10 +17,11 @@ func NewHomeController() *HomeController {
 func (h *HomeController) Index(c *latte.Ctx) error {
 	isActive := c.Path()
 	return c.Render("pages/index", latte.M{
-		"title":    "Início | Konta — Gestor de Finanças",
+		"title":    "Início | Gestor de Finanças",
 		"isActive": isActive,
-		"data": c.Get("user"),
-		"now": utils.FormatDate(time.Now()),
+		"data":     c.Get("user"),
+		"avatar":   c.Get("avatar"),
+		"now":      utils.FormatDate(time.Now()),
 		"greeting": utils.Greeting(),
 	})
 }

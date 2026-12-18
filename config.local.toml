@@ -7,9 +7,9 @@ driver = "mysql"
 host = "127.0.0.1"
 port = 3306
 username = "root"
-password = "gopher123"
+password = ""
 dbname = "konta_db"
-charset = "utf8mb4_general_ci"
+charset = "utf8mb4"
 parsetime = true
 loc = "Local"
 
@@ -19,7 +19,7 @@ max_idle = 15
 conn_max_lifetime_minutes = 30
 
 [session]
-secret = "4sNobZI66+Z5Ft2nl0tddZzfDGGg0WXDFFaLgX/gY54BlqJXBL+F6jVrMNzmRWWz"
+secret = "CHANGE_ME"
 cookie_name = "konta_session"
 max_age_hours = 24
 http_only = true

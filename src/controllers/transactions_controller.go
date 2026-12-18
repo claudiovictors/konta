@@ -19,7 +19,8 @@ func (h *TransitionController) Index(c *latte.Ctx) error {
 	return c.Render("pages/transactions", latte.M{
 		"title":    "Movimentações | Konta",
 		"isActive": isActive,
-		"data": c.Get("user"),
-		"now": utils.FormatDate(time.Now()),
+		"data":     c.Get("user"),
+		"avatar":   c.Get("avatar"),
+		"now":      utils.FormatDate(time.Now()),
 	})
 }

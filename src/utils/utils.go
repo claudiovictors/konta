@@ -14,12 +14,6 @@ var months = []string{
 	"Set", "Out", "Nov", "Dez",
 }
 
-var fullMonths = []string{
-	"Janeiro", "Fevereiro", "Março", "Abril",
-	"Maio", "Junho", "Julho", "Agosto",
-	"Setembro", "Outubro", "Novembro", "Dezembro",
-}
-
 func SessionSameSite(value string) http.SameSite {
 	switch strings.ToLower(value) {
 	case "strict":
@@ -100,10 +94,6 @@ func FormatNumber(value int64) string {
 	return FormatCurrency(float64(value))[:0] // Implement with FormatInteger below.
 }
 
-// =========================================
-// TEXT
-// =========================================
-
 // Truncate limits a string to a maximum length.
 func Truncate(value string, limit int) string {
 	if limit <= 0 {
@@ -117,4 +107,14 @@ func Truncate(value string, limit int) string {
 	}
 
 	return string(runes[:limit]) + "..."
+}
+
+func CheckMimeType(file string, mimetype []string) bool {
+	for _, mimes := range mimetype {
+		if file == mimes {
+			return true
+		}
+	}
+
+	return false
 }

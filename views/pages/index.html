@@ -3,8 +3,8 @@
 <section class="dashboard-hero" aria-label="Resumo pessoal">
   <div class="dashboard-hero-user">
     <img
-      src="uploads/profile.jpg"
-      alt="Maria Silva"
+      src="{{ if .avatar }}{{ .avatar }}{{ else }}/uploads/default.jpeg{{ end }}"
+      alt="{{ .data.Name }}"
       class="avatar avatar-lg"
       width="64"
       height="64"
@@ -502,7 +502,7 @@
   <article class="card transactions-card">
     <div class="card-header">
       <h2 class="card-title">Últimas Movimentações</h2>
-      <a href="transactions.html" class="link-action">
+      <a href="/transactions" class="link-action">
         <span>Ver todas</span>
         <svg
           class="icon icon-xs"

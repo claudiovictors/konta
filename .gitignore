@@ -1,0 +1,37 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Application configuration
+config.toml
+
+# User uploads
+public/uploads/*
+!public/uploads/default.jpeg
+
+# Logs
+*.log
+logs/
+
+# Build artifacts
+bin/
+dist/
+build/
+*.exe
+*.out
+
+# Database backups
+*.sql.gz
+*.dump
+*.bak
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db

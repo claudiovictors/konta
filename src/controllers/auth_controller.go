@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/mail"
 	"strconv"
+	"strings"
 
 	latte "github.com/claudiovictors/lattego"
 	"github.com/claudiovictorsd/konta/src/models"
@@ -19,46 +20,57 @@ func NewAuthController(database *sql.DB) *AuthController {
 	return &AuthController{Db: database}
 }
 
+// Index renders the login page.
 func (a *AuthController) Index(c *latte.Ctx) error {
 	return c.Render("auth/login", latte.M{"title": ""})
 }
 
+// Register renders the registration page.
 func (a *AuthController) Register(c *latte.Ctx) error {
 	return c.Render("auth/register", latte.M{"title": ""})
 }
 
+// Login authenticates a user and creates a session.
 func (a *AuthController) Login(c *latte.Ctx) error {
-	email := c.Form("email", "")
+	email := strings.TrimSpace(c.Form("email", ""))
 	password := c.Form("password", "")
 
 	if email == "" || password == "" {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "Preencha os campos vázios!",
+			"message": "Por favor, preencha todos os campos.",
 		})
 	}
 
 	var user models.User
 
-	err := a.Db.QueryRowContext(c.Context(), "SELECT id, password FROM users WHERE email = ?", email).Scan(&user.ID, &user.Password)
+	err := a.Db.QueryRowContext(
+		c.Context(),
+		"SELECT id, password FROM users WHERE email = ?",
+		email,
+	).Scan(&user.ID, &user.Password)
 
 	if errors.Is(err, sql.ErrNoRows) {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "E-mail ou senha incorretos",
-		})
-	}
-	if err != nil {
-		return c.JSON(latte.M{
-			"status":  "error",
-			"message": "Erro interno",
+			"message": "O e-mail ou a palavra-passe estão incorretos.",
 		})
 	}
 
-	if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(password)); err != nil {
+	if err != nil {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "E-mail ou senha incorretos",
+			"message": "Não foi possível iniciar sessão. Tente novamente.",
+		})
+	}
+
+	if err := bcrypt.CompareHashAndPassword(
+		[]byte(user.Password),
+		[]byte(password),
+	); err != nil {
+		return c.JSON(latte.M{
+			"status":  "error",
+			"message": "O e-mail ou a palavra-passe estão incorretos.",
 		})
 	}
 
@@ -67,53 +79,63 @@ func (a *AuthController) Login(c *latte.Ctx) error {
 	return c.JSON(latte.M{
 		"status":   "success",
 		"redirect": "/dashboard",
-		"message":  "Login realizado com sucesso!",
+		"message":  "Sessão iniciada com sucesso!",
 	})
 }
 
+// Store validates the submitted data and creates a new user account.
 func (a *AuthController) Store(c *latte.Ctx) error {
-	name := c.Form("name", "")
-	email := c.Form("email", "")
+	name := strings.TrimSpace(c.Form("name", ""))
+	email := strings.TrimSpace(c.Form("email", ""))
 	password := c.Form("password", "")
 
 	if name == "" || email == "" || password == "" {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "Preencha os campos vázios!",
+			"message": "Por favor, preencha todos os campos.",
 		})
 	}
 
-	_, err := mail.ParseAddress(email)
+	address, err := mail.ParseAddress(email)
+
+	if err != nil || address.Address != email {
+		return c.JSON(latte.M{
+			"status":  "error",
+			"message": "Introduza um endereço de e-mail válido.",
+		})
+	}
+
+	if len([]rune(password)) < 6 {
+		return c.JSON(latte.M{
+			"status":  "error",
+			"message": "A palavra-passe deve ter pelo menos 6 caracteres.",
+		})
+	}
+
+	hash, err := bcrypt.GenerateFromPassword(
+		[]byte(password),
+		bcrypt.DefaultCost,
+	)
 
 	if err != nil {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "Informe um e-mail válido!",
+			"message": "Não foi possível criar a sua conta. Tente novamente.",
 		})
 	}
 
-	if len(password) < 6 {
-		return c.JSON(latte.M{
-			"status":  "error",
-			"message": "Informe uma senha forte com pelo menos 6 caracteres!",
-		})
-	}
-
-	hash, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
+	result, err := a.Db.ExecContext(
+		c.Context(),
+		"INSERT INTO users(name, email, password) VALUES(?, ?, ?)",
+		name,
+		email,
+		hash,
+	)
 
 	if err != nil {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "Ocorreu um erro ao fazer o hash!",
-		})
-	}
-
-	result, err := a.Db.ExecContext(c.Context(), "INSERT INTO users(name, email, password) VALUES(?, ?, ?)", name, email, hash)
-
-	if err != nil {
-		return c.JSON(latte.M{
-			"status":  "error",
-			"message": "Ocorreu um erro ao inserir os dados!",
+			"message": "Não foi possível criar a sua conta. Verifique os dados e tente novamente.",
 		})
 	}
 
@@ -122,7 +144,7 @@ func (a *AuthController) Store(c *latte.Ctx) error {
 	if err != nil {
 		return c.JSON(latte.M{
 			"status":  "error",
-			"message": "Ocorreu um erro interno!",
+			"message": "A conta foi criada, mas não foi possível iniciar a sessão.",
 		})
 	}
 
@@ -131,6 +153,13 @@ func (a *AuthController) Store(c *latte.Ctx) error {
 	return c.JSON(latte.M{
 		"status":   "success",
 		"redirect": "/dashboard",
-		"message":  "Hello, World",
+		"message":  "A sua conta foi criada com sucesso!",
 	})
+}
+
+// Logout destroys the current user session.
+func (a *AuthController) Logout(c *latte.Ctx) error {
+	c.Session().Destroy()
+
+	return c.Redirect("/", 302)
 }

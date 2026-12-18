@@ -54,6 +54,7 @@ func main() {
 	report := controllers.NewReportsController()
 	setting := controllers.NewSettingsController()
 	transi := controllers.NewTransitionController()
+	profile := controllers.NewProfileController(db)
 
 	// Rotas públicas / visitantes (redirecionam se já estiver autenticado)
 	app.With(middlewares.GuestMiddleware()).GET("/", auth.Index)
@@ -64,10 +65,14 @@ func main() {
 
 	// Rotas protegidas (exigem sessão autenticada válida)
 	app.With(middlewares.AuthMiddleware(db)).GET("/dashboard", home.Index)
+	app.With(middlewares.AuthMiddleware(db)).GET("/logout", auth.Logout)
 	app.With(middlewares.AuthMiddleware(db)).GET("/transactions", transi.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/budgets", budget.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/reports", report.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/settings", setting.Index)
+
+	// Update & Delete Profile
+	app.With(middlewares.AuthMiddleware(db)).POST("/users/update", profile.Update)
 
 	// 6. Inicialização do Servidor HTTP
 	log.Fatal(app.Run(cfg.App.Port))

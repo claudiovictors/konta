@@ -25,14 +25,14 @@
     <div class="mobile-brand-bar">
       <img class="brand-logo brand-logo-sm" src="/logo.svg" alt="" aria-hidden="true" />
       <div class="mobile-greeting">
-        <span class="mobile-greeting-title">Olá, Maria!</span>
+        <span class="mobile-greeting-title">Olá, {{ .data.Name }}!</span>
         <span class="mobile-greeting-sub">Bom dia</span>
       </div>
     </div>
 
     <form
       class="header-search"
-      action="transactions.html"
+      action="/transactions"
       method="get"
       role="search"
     >
@@ -253,8 +253,8 @@
         aria-haspopup="true"
       >
         <img
-          src="uploads/profile.jpg"
-          alt="Maria Silva"
+          src="{{ if .avatar }}{{ .avatar }}{{ else }}/uploads/default.jpeg{{ end }}"
+          alt="{{ .data.Name }}"
           class="avatar avatar-sm"
           width="38"
           height="38"
@@ -266,8 +266,8 @@
         role="menu"
       >
         <div class="dropdown-profile-header">
-          <span class="dropdown-profile-name">Maria Silva</span>
-          <span class="dropdown-profile-email">maria@konta.ao</span>
+          <span class="dropdown-profile-name">{{ .data.Name }}</span>
+          <span class="dropdown-profile-email">{{ .data.Email }}</span>
         </div>
         <div class="dropdown-divider"></div>
         <a href="/settings" class="dropdown-item" role="menuitem">

@@ -19,7 +19,8 @@ func (h *ReportsController) Index(c *latte.Ctx) error {
 	return c.Render("pages/reports", latte.M{
 		"title":    "Relatórios | Konta",
 		"isActive": isActive,
-		"data": c.Get("user"),
-		"now": utils.FormatDate(time.Now()),
+		"data":     c.Get("user"),
+		"avatar":   c.Get("avatar"),
+		"now":      utils.FormatDate(time.Now()),
 	})
 }

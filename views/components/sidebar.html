@@ -137,8 +137,8 @@
     <div class="sidebar-footer">
         <a href="/settings" class="sidebar-user-card">
         <img
-            src="uploads/profile.jpg"
-            alt="Foto de perfil de Maria Silva"
+            src="{{ if .avatar }}{{ .avatar }}{{ else }}/uploads/default.jpeg{{ end }}"
+            alt="{{ .data.Name }}"
             class="avatar avatar-sm"
             width="38"
             height="38"
@@ -148,7 +148,7 @@
             <span class="sidebar-user-role">Conta pessoal</span>
         </div>
         </a>
-        <a href="/" class="sidebar-link sidebar-logout">
+        <a href="/logout" class="sidebar-link sidebar-logout">
         <svg
             class="icon"
             viewBox="0 0 24 24"
