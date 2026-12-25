@@ -97,12 +97,9 @@
           data-tx-filter-category
         >
           <option value="all">Todas as categorias</option>
-          <option value="income">Receita</option>
-          <option value="food">Alimentação</option>
-          <option value="transport">Transporte</option>
-          <option value="home">Casa</option>
-          <option value="health">Saúde</option>
-          <option value="others">Outros</option>
+          {{ range .categories }}
+          <option value="{{ .ID }}">{{ .Name }}</option>
+          {{ end }}
         </select>
       </div>
 

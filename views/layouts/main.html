@@ -35,7 +35,7 @@
     <meta name="apple-mobile-web-app-title" content="Konta">
 
     <!-- Favicon -->
-    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
     <!-- Canonical URL -->
@@ -122,11 +122,11 @@
 
                     <div class="form-group">
                         <label for="tx-account" class="form-label">Conta / Banco</label>
-                        <select id="tx-account" name="account" class="form-select">
-                            <option value="Banco BAI">Banco BAI</option>
-                            <option value="Banco BFA">Banco BFA</option>
-                            <option value="Banco Millennium Atlântico">Millennium Atlântico</option>
-                            <option value="Dinheiro (Mão)">Dinheiro (Mão)</option>
+                        <select id="tx-account" name="account_id" class="form-select" required>
+                            <option value="">Seleccione uma conta</option>
+                            {{ range .accounts }}
+                            <option value="{{ .ID }}">{{ .Name }}{{ if .Institution }} · {{ .Institution }}{{ end }}</option>
+                            {{ end }}
                         </select>
                     </div>
                 </div>
@@ -142,5 +142,8 @@
 
     <script src="js/transitions/transition.js"></script>
     <script src="js/users/update.js"></script>
+    {{if eq .isActive "/accounts"}}
+    <script src="js/accounts.js"></script>
+    {{end}}
 </body>
 </html>

@@ -1,6 +1,79 @@
 (function () {
   "use strict";
 
+  function initAccountFilters() {
+    const tabs = Array.from(document.querySelectorAll("[data-account-type-filter]"));
+    const search = document.querySelector("[data-account-filter-search]");
+    const cards = Array.from(document.querySelectorAll("[data-account-card]"));
+    if (!tabs.length || !cards.length) {
+      return;
+    }
+
+    let activeType = "all";
+    const grid = document.querySelector(".accounts-grid");
+    let emptyState = document.getElementById("accounts-empty-state");
+
+    if (!emptyState && grid) {
+      emptyState = document.createElement("article");
+      emptyState.id = "accounts-empty-state";
+      emptyState.className = "card budget-card budget-card-empty";
+      emptyState.hidden = true;
+      emptyState.innerHTML =
+        '<div class="empty-state">' +
+        '<h2 class="empty-state-title">Nenhuma conta encontrada</h2>' +
+        '<p class="empty-state-text">Não existem contas que correspondam à pesquisa ou filtro seleccionado.</p>' +
+        '<button type="button" class="btn btn-secondary" data-account-filter-reset>Limpar filtros</button>' +
+        '</div>';
+      grid.appendChild(emptyState);
+    }
+
+    function applyFilters() {
+      const query = search ? search.value.trim().toLowerCase() : "";
+      let visibleCount = 0;
+
+      cards.forEach(function (card) {
+        const type = card.getAttribute("data-account-type") || "";
+        const text = (card.getAttribute("data-account-search") || card.textContent || "").toLowerCase();
+        const matchesType = activeType === "all" || type === activeType;
+        const matchesSearch = !query || text.includes(query);
+        const visible = matchesType && matchesSearch;
+        card.hidden = !visible;
+        if (visible) visibleCount++;
+      });
+
+      if (emptyState) emptyState.hidden = visibleCount !== 0;
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        activeType = tab.getAttribute("data-account-type-filter") || "all";
+        tabs.forEach(function (item) {
+          const selected = item === tab;
+          item.classList.toggle("is-active", selected);
+          item.setAttribute("aria-selected", selected ? "true" : "false");
+        });
+        applyFilters();
+      });
+    });
+
+    if (search) search.addEventListener("input", applyFilters);
+
+    document.addEventListener("click", function (event) {
+      const reset = event.target.closest("[data-account-filter-reset]");
+      if (!reset) return;
+      activeType = "all";
+      if (search) search.value = "";
+      tabs.forEach(function (tab) {
+        const selected = tab.getAttribute("data-account-type-filter") === "all";
+        tab.classList.toggle("is-active", selected);
+        tab.setAttribute("aria-selected", selected ? "true" : "false");
+      });
+      applyFilters();
+    });
+
+    applyFilters();
+  }
+
   function parseMoney(value) {
     let normalized = String(value || "").replace(/\s|\u00a0/g, "");
     if (normalized.includes(",")) {
@@ -126,4 +199,15 @@
       });
     });
   }
+
+  document.querySelectorAll(".account-toggle-form").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitForm(form, function () {
+        window.location.reload();
+      });
+    });
+  });
+
+  initAccountFilters();
 })();

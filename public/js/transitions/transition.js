@@ -7,7 +7,7 @@ if (formTransition) {
     const amountInput = formTransition.elements.amount;
     const categoryInput = formTransition.elements.category;
     const dateInput = formTransition.elements.date;
-    const accountInput = formTransition.elements.account;
+    const accountInput = formTransition.elements.account_id;
     const typeInput = formTransition.elements.type;
     const submitButton = formTransition.querySelector('button[type="submit"]');
 

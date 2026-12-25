@@ -3084,6 +3084,340 @@ html.dark .cat-icon-bank-savings {
 }
 
 /* =========================================
+   18. SEASONAL GREETING MODAL (NATAL / ANO NOVO)
+========================================= */
+.seasonal-overlay {
+    position: fixed;
+    inset: 0;
+    padding: 1rem;
+    background-color: rgba(15, 23, 18, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 120;
+    animation: seasonalFadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.seasonal-overlay[hidden] {
+    display: none;
+}
+
+.seasonal-particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.seasonal-particle {
+    position: absolute;
+    top: -16px;
+    left: var(--p-left, 50%);
+    width: var(--p-size, 7px);
+    height: var(--p-size, 7px);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.seasonal-particle.is-snow {
+    border-radius: 50%;
+    background: radial-gradient(circle, #FFFFFF 35%, rgba(255, 255, 255, 0.45) 100%);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+    animation: seasonalSnowFall var(--p-duration, 7s) linear var(--p-delay, 0s) infinite;
+}
+
+.seasonal-particle.is-confetti {
+    width: var(--p-size, 8px);
+    height: calc(var(--p-size, 8px) * 0.45);
+    border-radius: 2px;
+    background-color: var(--p-color, #F5C563);
+    animation: seasonalConfettiFall var(--p-duration, 6.2s) linear var(--p-delay, 0s) infinite;
+}
+
+.seasonal-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    background-color: var(--surface);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.42);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    animation: seasonalCardIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.seasonal-hero {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(135deg, #04472F 0%, #009B65 100%);
+}
+
+.seasonal-card.is-new-year .seasonal-hero {
+    background: linear-gradient(135deg, #0A1B16 0%, #0D3326 100%);
+}
+
+.seasonal-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transform: scale(1.03);
+    animation: seasonalBannerZoom 12s ease-in-out infinite alternate;
+}
+
+.seasonal-hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(8, 22, 16, 0.72) 0%,
+        rgba(8, 22, 16, 0.18) 55%,
+        rgba(8, 22, 16, 0.08) 100%
+    );
+    pointer-events: none;
+}
+
+.seasonal-close-btn {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-full);
+    background-color: rgba(12, 24, 18, 0.52);
+    color: #FFFFFF;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 3;
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1), transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.seasonal-close-btn:hover {
+    background-color: rgba(12, 24, 18, 0.78);
+    transform: scale(1.06);
+}
+
+.seasonal-close-btn:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}
+
+.seasonal-body {
+    padding: 0 1.75rem 1.75rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.seasonal-logo-wrap {
+    position: relative;
+    z-index: 3;
+    width: 78px;
+    height: 78px;
+    margin-top: -39px;
+    margin-bottom: 0.875rem;
+    border-radius: var(--radius-full);
+    background-color: var(--surface);
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+}
+
+.seasonal-logo-wrap img,
+.seasonal-logo-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.seasonal-card.is-christmas .seasonal-logo-wrap img,
+.seasonal-card.is-christmas .seasonal-logo-wrap svg {
+    transform-origin: 50% 80%;
+    animation: seasonalLogoSway 3.6s ease-in-out infinite;
+}
+
+.seasonal-card.is-new-year .seasonal-logo-wrap {
+    box-shadow: 0 0 0 3px rgba(245, 197, 99, 0.38), 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+.seasonal-kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.375rem;
+    letter-spacing: 0.01em;
+}
+
+.seasonal-card.is-new-year .seasonal-kicker {
+    color: #B47B17;
+}
+
+.seasonal-title {
+    font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    margin-bottom: 0.625rem;
+    text-wrap: balance;
+}
+
+.seasonal-message {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    max-width: 38ch;
+    margin-bottom: 1.5rem;
+}
+
+.seasonal-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.seasonal-actions .btn-primary {
+    min-height: 44px;
+    padding: 0.625rem 1.75rem;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.seasonal-card.is-new-year .seasonal-actions .btn-primary {
+    background-color: #009B65;
+}
+
+.seasonal-card.is-new-year .seasonal-actions .btn-primary:hover {
+    background-color: #007D51;
+}
+
+/* Festive Brand Logo Swap (Sidebar / Mobile Header) */
+.brand-mark.is-festive {
+    background-color: transparent !important;
+    overflow: visible;
+    width: 36px;
+    height: 36px;
+}
+
+.brand-mark.is-festive .brand-festive-img {
+    width: 38px;
+    height: 42px;
+    margin-top: -6px;
+    display: block;
+    object-fit: contain;
+    transform-origin: 50% 85%;
+    animation: seasonalLogoSway 4.8s ease-in-out infinite;
+}
+
+/* Dark Mode Adjustments */
+html[data-theme="dark"] .seasonal-card,
+html.dark .seasonal-card {
+    background-color: var(--surface);
+    border-color: var(--border-strong);
+}
+
+html[data-theme="dark"] .seasonal-card.is-new-year .seasonal-kicker,
+html.dark .seasonal-card.is-new-year .seasonal-kicker {
+    color: #F5C563;
+}
+
+/* Keyframes (compositor-only: transform & opacity) */
+@keyframes seasonalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes seasonalCardIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@keyframes seasonalBannerZoom {
+    from { transform: scale(1.03); }
+    to { transform: scale(1.09); }
+}
+
+@keyframes seasonalLogoSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@keyframes seasonalSnowFall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -10vh, 0) scale(0.8);
+    }
+    12% {
+        opacity: 0.9;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--p-drift, 32px), 108vh, 0) scale(1.05);
+    }
+}
+
+@keyframes seasonalConfettiFall {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+    }
+    10% {
+        opacity: 0.95;
+    }
+    85% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+        transform: translate3d(var(--p-drift, -40px), 108vh, 0) rotate(var(--p-spin, 540deg));
+    }
+}
+
+@media (max-width: 520px) {
+    .seasonal-body {
+        padding: 0 1.25rem 1.375rem;
+    }
+
+    .seasonal-title {
+        font-size: 1.5rem;
+    }
+
+    .seasonal-actions .btn-primary {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seasonal-particles {
+        display: none;
+    }
+}
+
+/* =========================================
    17. RESPONSIVE DESIGN
 ========================================= */
 @media (max-width: 1120px) {

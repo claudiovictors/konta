@@ -22,6 +22,18 @@ type AccountView struct {
 	models.Account
 	OpeningBalanceFormatted string
 	CurrentBalanceFormatted string
+	MonthlyIncomeFormatted  string
+	MonthlyExpenseFormatted string
+	AccountTypeLabel        string
+	DistributionPercent     string
+}
+
+type RecentAccountTransaction struct {
+	AccountName string
+	Description string
+	Type        string
+	Amount      string
+	Date        string
 }
 
 func NewAccountsController(database *sql.DB) *AccountsController {
@@ -75,6 +87,10 @@ func (a *AccountsController) Index(c *latte.Ctx) error {
 
 	accounts := make([]AccountView, 0)
 	var totalBalance float64
+	var monthlyIncome float64
+	var monthlyExpense float64
+	activeAccounts := 0
+	inactiveAccounts := 0
 
 	for rows.Next() {
 		var acc models.Account
@@ -99,12 +115,40 @@ func (a *AccountsController) Index(c *latte.Ctx) error {
 
 		if acc.IsActive {
 			totalBalance += acc.CurrentBalance
+			activeAccounts++
+		} else {
+			inactiveAccounts++
 		}
+
+		var accountIncome float64
+		var accountExpense float64
+		err = a.Db.QueryRowContext(
+			c.Context(),
+			`SELECT
+				COALESCE(SUM(CASE WHEN type = 'income' THEN amount ELSE 0 END), 0),
+				COALESCE(SUM(CASE WHEN type = 'expense' THEN amount ELSE 0 END), 0)
+			 FROM transactions
+			 WHERE user_id = ? AND account_id = ?
+			   AND transaction_date >= DATE_FORMAT(CURRENT_DATE(), '%Y-%m-01')
+			   AND transaction_date < DATE_ADD(DATE_FORMAT(CURRENT_DATE(), '%Y-%m-01'), INTERVAL 1 MONTH)`,
+			userID, acc.ID,
+		).Scan(&accountIncome, &accountExpense)
+		if err != nil {
+			return c.Status(500).JSON(latte.M{
+				"status":  "error",
+				"message": "Não foi possível carregar os movimentos das contas.",
+			})
+		}
+		monthlyIncome += accountIncome
+		monthlyExpense += accountExpense
 
 		accounts = append(accounts, AccountView{
 			Account:                 acc,
 			OpeningBalanceFormatted: utils.FormatKz(acc.OpeningBalance),
 			CurrentBalanceFormatted: utils.FormatKz(acc.CurrentBalance),
+			MonthlyIncomeFormatted:  utils.FormatKz(accountIncome),
+			MonthlyExpenseFormatted: utils.FormatKz(accountExpense),
+			AccountTypeLabel:        accountTypeLabel(acc.AccountType),
 		})
 	}
 
@@ -115,17 +159,90 @@ func (a *AccountsController) Index(c *latte.Ctx) error {
 		})
 	}
 
+	for i := range accounts {
+		if totalBalance > 0 {
+			percent := accounts[i].CurrentBalance / totalBalance * 100
+			accounts[i].DistributionPercent = fmt.Sprintf("%.1f", percent)
+		} else {
+			accounts[i].DistributionPercent = "0.0"
+		}
+	}
+
+	recentRows, err := a.Db.QueryContext(
+		c.Context(),
+		`SELECT COALESCE(t.description, ''), t.type, t.amount,
+		        t.transaction_date, COALESCE(a.name, '')
+		 FROM transactions t
+		 LEFT JOIN accounts a ON a.id = t.account_id
+		 WHERE t.user_id = ?
+		 ORDER BY t.transaction_date DESC, t.id DESC
+		 LIMIT 5`,
+		userID,
+	)
+	if err != nil {
+		return c.Status(500).JSON(latte.M{
+			"status":  "error",
+			"message": "Não foi possível carregar os movimentos recentes.",
+		})
+	}
+	defer recentRows.Close()
+
+	recent := make([]RecentAccountTransaction, 0)
+	for recentRows.Next() {
+		var item RecentAccountTransaction
+		var description, transactionType, accountName string
+		var amount float64
+		var transactionDate time.Time
+		if err := recentRows.Scan(&description, &transactionType, &amount, &transactionDate, &accountName); err != nil {
+			return c.Status(500).JSON(latte.M{
+				"status":  "error",
+				"message": "Não foi possível ler os movimentos recentes.",
+			})
+		}
+		if strings.TrimSpace(description) == "" {
+			if transactionType == "income" {
+				description = "Receita"
+			} else {
+				description = "Despesa"
+			}
+		}
+		item.AccountName = accountName
+		item.Description = description
+		item.Type = transactionType
+		item.Amount = utils.FormatSignedKz(transactionType, amount)
+		item.Date = transactionDate.Format("02/01/2006")
+		recent = append(recent, item)
+	}
+
 	return c.Render("pages/accounts", latte.M{
-		"title":        "Contas e Bancos | Konta",
-		"isActive":     c.Path(),
-		"data":         c.Get("user"),
-		"avatar":       c.Get("avatar"),
-		"now":          utils.FormatDate(time.Now()),
-		"greeting":     utils.Greeting(),
-		"categories":   categories,
-		"accounts":     accounts,
-		"totalBalance": utils.FormatKz(totalBalance),
+		"title":              "Contas e Bancos | Konta",
+		"isActive":           c.Path(),
+		"data":               c.Get("user"),
+		"avatar":             c.Get("avatar"),
+		"now":                utils.FormatDate(time.Now()),
+		"greeting":           utils.Greeting(),
+		"categories":         categories,
+		"accounts":           accounts,
+		"totalBalance":       utils.FormatKz(totalBalance),
+		"monthlyIncome":      utils.FormatKz(monthlyIncome),
+		"monthlyExpense":     utils.FormatKz(monthlyExpense),
+		"activeAccounts":     activeAccounts,
+		"inactiveAccounts":   inactiveAccounts,
+		"recentTransactions": recent,
 	})
+}
+
+func accountTypeLabel(accountType string) string {
+	switch accountType {
+	case "cash":
+		return "Dinheiro"
+	case "wallet":
+		return "Carteira digital"
+	case "savings":
+		return "Poupança"
+	default:
+		return "Banco"
+	}
 }
 
 // Store creates a new bank/cash account with an initial balance.

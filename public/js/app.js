@@ -635,6 +635,233 @@
     }
 
     /* =========================================
+   11. SEASONAL GREETING MODAL (NATAL / ANO NOVO)
+========================================= */
+var SEASONAL_STORAGE_PREFIX = "konta_seasonal_greeting_";
+
+function getCurrentSeason() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth(); // 0 = Janeiro, 11 = Dezembro
+    var day = now.getDate();
+
+    // Permite pré-visualizar via URL (?festa=natal ou ?festa=anonovo)
+    var preview = null;
+    try {
+        var params = new URLSearchParams(window.location.search);
+        preview = params.get("festa");
+    } catch (err) {
+        preview = null;
+    }
+
+    if (preview === "natal") {
+        return { id: "natal", year: year, isPreview: true };
+    }
+    if (preview === "anonovo") {
+        return { id: "anonovo", year: month === 11 ? year + 1 : year, isPreview: true };
+    }
+
+    // Natal: 15 a 26 de Dezembro
+    if (month === 11 && day >= 15 && day <= 26) {
+        return { id: "natal", year: year, isPreview: false };
+    }
+
+    // Ano Novo: 27 de Dezembro a 7 de Janeiro
+    if ((month === 11 && day >= 27) || (month === 0 && day <= 7)) {
+        return { id: "anonovo", year: month === 11 ? year + 1 : year, isPreview: false };
+    }
+
+    return null;
+}
+
+function getSeasonConfig(season) {
+    if (season.id === "natal") {
+        return {
+            cardClass: "is-christmas",
+            particleClass: "is-snow",
+            bannerSrc: "/images/natal-banner.jpg",
+            bannerAlt: "Banner festivo de Natal com ramos dourados e flocos de neve",
+            kicker: "Boas Festas · Dezembro " + season.year,
+            title: "Feliz Natal!",
+            message: "A equipa Konta deseja-lhe um Natal repleto de paz, saúde e momentos felizes junto de quem mais ama — e umas finanças tranquilas nesta época.",
+            ctaLabel: "Obrigado, Boas Festas",
+            logoHtml: '<img src="/images/logo-natal.svg" alt="Konta Natal">'
+        };
+    }
+
+    return {
+        cardClass: "is-new-year",
+        particleClass: "is-confetti",
+        bannerSrc: "/images/ano-novo-banner.jpg",
+        bannerAlt: "Banner festivo de Ano Novo com fogos de artifício dourados",
+        kicker: "Novo Ciclo · " + season.year,
+        title: "Feliz Ano Novo " + season.year + "!",
+        message: "Que " + season.year + " traga novas conquistas, saúde e mais tranquilidade financeira. Conte com a Konta para acompanhar cada meta deste novo ano.",
+        ctaLabel: "Começar " + season.year,
+        logoHtml: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+            '<path d="M32 3C15.984 3 3 15.984 3 32s12.984 29 29 29 29-12.984 29-29S48.016 3 32 3Z" fill="#009B65"/>' +
+            '<path d="M44.5 12.5C36 22 25.5 31.5 12 38.5c2.2 8.2 9.8 14.2 19.1 14.2 11 0 19.9-8.9 19.9-19.9 0-8.7-2.8-15.5-6.5-20.3Z" fill="#fff"/>' +
+            '<path d="M18 35.5 29 45l20-27" stroke="#009B65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+            '</svg>'
+    };
+}
+
+function applyFestiveBrandLogo(season) {
+    if (season.id === "natal") {
+        document.querySelectorAll(".brand-logo, .auth-logo").forEach(function (logo) {
+            logo.src = "/images/logo-natal.svg";
+        });
+        document.querySelectorAll('link[rel="icon"]').forEach(function (icon) {
+            icon.href = "/images/logo-natal.svg";
+        });
+    }
+
+    if (document.body.classList.contains("auth-body")) {
+        document.body.style.backgroundImage =
+            'linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)), url("' +
+            (season.id === "natal" ? "/images/natal-banner.jpg" : "/images/ano-novo-banner.jpg") +
+            '"), radial-gradient(circle at 18% 15%, rgba(22, 134, 93, 0.08), transparent 42%)';
+        document.body.style.backgroundSize = "cover";
+        document.body.style.backgroundPosition = "center";
+        document.body.style.backgroundAttachment = "fixed";
+    }
+}
+
+function buildSeasonalParticles(container, type) {
+    var count = type === "is-snow" ? 26 : 30;
+    var confettiColors = ["#F5C563", "#FFFFFF", "#1FA371", "#FDE68A", "#6EE7B7"];
+
+    for (var i = 0; i < count; i += 1) {
+        var particle = document.createElement("span");
+        particle.className = "seasonal-particle " + type;
+
+        var left = (Math.random() * 100).toFixed(2) + "%";
+        var size = (type === "is-snow" ? 4 + Math.random() * 6 : 6 + Math.random() * 6).toFixed(1) + "px";
+        var duration = (5 + Math.random() * 4.8).toFixed(2) + "s";
+        var delay = (Math.random() * 4.5).toFixed(2) + "s";
+        var drift = (Math.round((Math.random() - 0.5) * 90)) + "px";
+
+        particle.style.setProperty("--p-left", left);
+        particle.style.setProperty("--p-size", size);
+        particle.style.setProperty("--p-duration", duration);
+        particle.style.setProperty("--p-delay", delay);
+        particle.style.setProperty("--p-drift", drift);
+
+        if (type === "is-confetti") {
+            particle.style.setProperty("--p-color", confettiColors[i % confettiColors.length]);
+            particle.style.setProperty("--p-spin", (360 + Math.round(Math.random() * 540)) + "deg");
+        }
+
+        container.appendChild(particle);
+    }
+}
+
+function initSeasonalGreeting() {
+    var season = getCurrentSeason();
+    if (!season) {
+        return;
+    }
+
+    // Aplica a logo com gorro de Papai Noel na época de Natal
+    applyFestiveBrandLogo(season);
+
+    var storageKey = SEASONAL_STORAGE_PREFIX + season.year + "_" + season.id;
+    if (!season.isPreview) {
+        try {
+            if (window.localStorage.getItem(storageKey) === "seen") {
+                return;
+            }
+        } catch (err) {
+            // Ignora bloqueios de armazenamento
+        }
+    }
+
+    var cfg = getSeasonConfig(season);
+
+    var overlay = document.createElement("div");
+    overlay.className = "seasonal-overlay";
+    overlay.id = "seasonal-greeting-modal";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-labelledby", "seasonal-greeting-title");
+    overlay.hidden = true;
+
+    var particles = document.createElement("div");
+    particles.className = "seasonal-particles";
+    particles.setAttribute("aria-hidden", "true");
+    buildSeasonalParticles(particles, cfg.particleClass);
+
+    var card = document.createElement("div");
+    card.className = "seasonal-card " + cfg.cardClass;
+    card.innerHTML =
+        '<div class="seasonal-hero">' +
+            '<img class="seasonal-banner-img" src="' + cfg.bannerSrc + '" alt="' + cfg.bannerAlt + '">' +
+            '<div class="seasonal-hero-scrim" aria-hidden="true"></div>' +
+            '<button type="button" class="seasonal-close-btn" data-seasonal-close aria-label="Fechar mensagem">' +
+                '<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                    '<path d="M18 6 6 18"></path>' +
+                    '<path d="m6 6 12 12"></path>' +
+                '</svg>' +
+            '</button>' +
+        '</div>' +
+        '<div class="seasonal-body">' +
+            '<div class="seasonal-logo-wrap">' + cfg.logoHtml + '</div>' +
+            '<p class="seasonal-kicker">' + cfg.kicker + '</p>' +
+            '<h2 class="seasonal-title" id="seasonal-greeting-title">' + cfg.title + '</h2>' +
+            '<p class="seasonal-message">' + cfg.message + '</p>' +
+            '<div class="seasonal-actions">' +
+                '<button type="button" class="btn btn-primary" data-seasonal-close>' + cfg.ctaLabel + '</button>' +
+            '</div>' +
+        '</div>';
+
+    overlay.appendChild(particles);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+
+    function dismissSeasonalModal() {
+        if (overlay.hidden) {
+            return;
+        }
+        overlay.hidden = true;
+        document.body.style.overflow = "";
+        if (!season.isPreview) {
+            try {
+                window.localStorage.setItem(storageKey, "seen");
+            } catch (err) {
+                // Ignora bloqueios de armazenamento
+            }
+        }
+        document.removeEventListener("keydown", onSeasonalKeyDown);
+    }
+
+    function onSeasonalKeyDown(event) {
+        if (event.key === "Escape") {
+            dismissSeasonalModal();
+        }
+    }
+
+    overlay.querySelectorAll("[data-seasonal-close]").forEach(function (btn) {
+        btn.addEventListener("click", dismissSeasonalModal);
+    });
+
+    overlay.addEventListener("click", function (event) {
+        if (event.target === overlay || event.target === particles) {
+            dismissSeasonalModal();
+        }
+    });
+
+    window.setTimeout(function () {
+        overlay.hidden = false;
+        document.body.style.overflow = "hidden";
+        document.addEventListener("keydown", onSeasonalKeyDown);
+        var primaryBtn = overlay.querySelector(".seasonal-actions .btn-primary");
+        if (primaryBtn) {
+            primaryBtn.focus();
+        }
+    }, 450);
+}
+
+    /* =========================================
        10. INITIALIZATION
     ========================================= */
     document.addEventListener("DOMContentLoaded", function () {
@@ -643,6 +870,7 @@
         initSidebar();
         initDropdowns();
         initModals();
+        initSeasonalGreeting();
         initPasswordToggles();
         initTransactionFilters();
         initUIFeedback();

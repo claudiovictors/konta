@@ -59,6 +59,7 @@ func main() {
 
 	// Rotas públicas / visitantes (redirecionam se já estiver autenticado)
 	app.With(middlewares.GuestMiddleware()).GET("/", auth.Index)
+	app.With(middlewares.GuestMiddleware()).GET("/login", auth.Index)
 	app.With(latte.RateLimit(10, time.Minute)).POST("/login", auth.Login)
 
 	app.With(middlewares.GuestMiddleware()).GET("/register", auth.Register)

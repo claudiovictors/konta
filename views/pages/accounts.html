@@ -118,11 +118,11 @@
     </div>
     <div
       class="summary-card-value tabular-nums"
-      data-sensitive-value="485.000,00 Kz"
+      data-sensitive-value="{{ .totalBalance }}"
     >
-      485.000,00 Kz
+      {{ .totalBalance }}
     </div>
-    <p class="summary-card-note">Soma de 5 contas activas · 1 inactiva</p>
+    <p class="summary-card-note">Soma de {{ .activeAccounts }} contas activas · {{ .inactiveAccounts }} inactiva(s)</p>
   </article>
 
   <article class="summary-card summary-card-income">
@@ -145,8 +145,8 @@
         <span class="summary-card-label">Entradas no Mês</span>
       </div>
     </div>
-    <div class="summary-card-value tabular-nums">+350.000,00 Kz</div>
-    <p class="summary-card-note">Creditadas em BAI e BFA</p>
+    <div class="summary-card-value tabular-nums">+{{ .monthlyIncome }}</div>
+    <p class="summary-card-note">Movimentos do mês nas contas</p>
   </article>
 
   <article class="summary-card summary-card-expense">
@@ -169,8 +169,8 @@
         <span class="summary-card-label">Saídas no Mês</span>
       </div>
     </div>
-    <div class="summary-card-value tabular-nums">-100.000,00 Kz</div>
-    <p class="summary-card-note">Distribuídas por 4 contas</p>
+    <div class="summary-card-value tabular-nums">-{{ .monthlyExpense }}</div>
+    <p class="summary-card-note">Movimentos do mês nas contas</p>
   </article>
 </section>
 
@@ -259,6 +259,66 @@
 
 <!-- Lista de Contas / Bancos -->
 <section class="accounts-grid" aria-label="Contas registadas">
+  {{if .accounts}}
+  {{range .accounts}}
+  <article
+    class="card account-card{{if not .IsActive}} is-inactive{{end}}"
+    data-account-card
+    data-account-id="{{ .ID }}"
+    data-account-type="{{ .AccountType }}"
+    data-account-search="{{ .Name }} {{ .Institution }} {{ .AccountType }}"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-bai" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">{{ .Name }}</h2>
+          <span class="account-meta-line">{{ .Institution }} · {{ .AccountTypeLabel }}{{if not .IsActive}} · Inactiva{{end}}</span>
+        </div>
+      </div>
+    </div>
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong class="account-balance-value tabular-nums" data-sensitive-value="{{ .CurrentBalanceFormatted }}">{{ .CurrentBalanceFormatted }}</strong>
+    </div>
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums">+{{ .MonthlyIncomeFormatted }}</span>
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums">-{{ .MonthlyExpenseFormatted }}</span>
+      </div>
+    </div>
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">Saldo inicial: <strong>{{ .OpeningBalanceFormatted }}</strong></span>
+    </div>
+    <div class="account-card-actions">
+      <a href="/transactions?account_id={{ .ID }}" class="account-link-subtle">Ver movimentos</a>
+      <button type="button" class="btn btn-secondary btn-sm" data-modal-open="adjust-account-modal" data-account-id="{{ .ID }}" data-account-name="{{ .Name }}" data-opening-balance="{{ .OpeningBalanceFormatted }}">Ajustar saldo inicial</button>
+      <form class="account-toggle-form" action="/accounts/toggle" method="post">
+        <input type="hidden" name="account_id" value="{{ .ID }}">
+        <button type="submit" class="btn btn-ghost btn-sm">{{if .IsActive}}Desactivar{{else}}Activar{{end}}</button>
+      </form>
+    </div>
+  </article>
+  {{end}}
+  {{else}}
+  <article class="card budget-card budget-card-empty">
+    <div class="empty-state">
+      <h2 class="empty-state-title">Nenhuma conta registada</h2>
+      <p class="empty-state-text">Crie a sua primeira conta para começar.</p>
+      <button type="button" class="btn btn-primary" data-modal-open="account-modal">Nova Conta</button>
+    </div>
+  </article>
+  {{end}}
+  {{/*
   <!-- Conta 1: Banco BAI Principal -->
   <article
     class="card account-card"
@@ -775,6 +835,7 @@
       </div>
     </div>
   </article>
+  */}}
 </section>
 
 <!-- Distribuição do Saldo e Movimentações Recentes por Conta -->
@@ -782,6 +843,58 @@
   class="dashboard-grid"
   aria-label="Distribuição e movimentos por conta"
 >
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Distribuição por Conta</h2>
+        <p class="card-subtitle">Percentagem do saldo total em cada conta activa</p>
+      </div>
+    </div>
+    <div class="account-dist-list">
+      {{range .accounts}}
+      {{if .IsActive}}
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">{{ .Name }}</span>
+          <span class="account-dist-meta tabular-nums">{{ .CurrentBalanceFormatted }} · {{ .DistributionPercent }}%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Percentagem em {{ .Name }}">
+          <div class="progress-fill dist-fill-bai" style="width: {{ .DistributionPercent }}%"></div>
+        </div>
+      </div>
+      {{end}}
+      {{end}}
+    </div>
+  </article>
+
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Últimas Movimentações</h2>
+        <p class="card-subtitle">Actividade recente associada às suas contas</p>
+      </div>
+      <a href="/transactions" class="link-action"><span>Ver todas</span></a>
+    </div>
+    <ul class="tx-list">
+      {{range .recentTransactions}}
+      <li class="tx-item">
+        <div class="tx-item-main">
+          <div class="tx-item-info">
+            <span class="tx-item-title">{{ .Description }}</span>
+            <span class="tx-item-meta">{{ .AccountName }}</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount{{if eq .Type "income"}} is-income{{else}} is-expense{{end}} tabular-nums">{{ .Amount }}</span>
+          <span class="tx-date tabular-nums">{{ .Date }}</span>
+        </div>
+      </li>
+      {{else}}
+      <li class="tx-item"><span class="tx-item-meta">Ainda não existem movimentos.</span></li>
+      {{end}}
+    </ul>
+  </article>
+  {{/*
   <!-- Distribuição do Saldo Total -->
   <article class="card">
     <div class="card-header">
@@ -1031,6 +1144,7 @@
       </li>
     </ul>
   </article>
+  */}}
 </section>
 
 <!-- Modal: Nova Conta -->

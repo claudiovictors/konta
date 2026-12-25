@@ -17,6 +17,20 @@ type TransitionController struct {
 	Db *sql.DB
 }
 
+type TransactionView struct {
+	ID            int64
+	Description   string
+	CategoryID    int64
+	CategoryName  string
+	AccountName   string
+	Type          string
+	Amount        float64
+	AmountFormatted string
+	DateFormatted string
+	DateISO       string
+	SearchText    string
+}
+
 func NewTransitionController(database *sql.DB) *TransitionController {
 	return &TransitionController{Db: database}
 }
@@ -47,6 +61,14 @@ func (h *TransitionController) Index(c *latte.Ctx) error {
 			"message": "Não foi possível carregar as contas.",
 		})
 	}
+	transactions, err := h.loadTransactions(c, userID)
+	if err != nil {
+		fmt.Println("transactions load error:", err)
+		return c.Status(500).JSON(latte.M{
+			"status":  "error",
+			"message": "Não foi possível carregar as movimentações.",
+		})
+	}
 
 	return c.Render("pages/transactions", latte.M{
 		"title":      "Movimentações | Konta",
@@ -56,6 +78,7 @@ func (h *TransitionController) Index(c *latte.Ctx) error {
 		"now":        utils.FormatDate(time.Now()),
 		"categories": categories,
 		"accounts":   accounts,
+		"transactions": transactions,
 	})
 }
 
@@ -279,6 +302,60 @@ func (h *TransitionController) loadUserAccounts(c *latte.Ctx, userID int64) ([]m
 		list = append(list, acc)
 	}
 	return list, rows.Err()
+}
+
+func (h *TransitionController) loadTransactions(c *latte.Ctx, userID int64) ([]TransactionView, error) {
+	rows, err := h.Db.QueryContext(
+		c.Context(),
+		`SELECT t.id,
+		        COALESCE(t.description, ''),
+		        COALESCE(t.category_id, 0),
+		        COALESCE(cat.name, ''),
+		        COALESCE(a.name, ''),
+		        t.type,
+		        t.amount,
+		        t.transaction_date
+		 FROM transactions t
+		 LEFT JOIN categories cat ON cat.id = t.category_id
+		 LEFT JOIN accounts a ON a.id = t.account_id
+		 WHERE t.user_id = ?
+		 ORDER BY t.transaction_date DESC, t.id DESC`,
+		userID,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	transactions := make([]TransactionView, 0)
+	for rows.Next() {
+		var item TransactionView
+		var transactionDate time.Time
+		if err := rows.Scan(
+			&item.ID,
+			&item.Description,
+			&item.CategoryID,
+			&item.CategoryName,
+			&item.AccountName,
+			&item.Type,
+			&item.Amount,
+			&transactionDate,
+		); err != nil {
+			return nil, err
+		}
+		if strings.TrimSpace(item.Description) == "" {
+			item.Description = item.CategoryName
+			if item.Description == "" {
+				item.Description = "Movimentação"
+			}
+		}
+		item.AmountFormatted = utils.FormatSignedKz(item.Type, item.Amount)
+		item.DateFormatted = transactionDate.Format("02/01/2006")
+		item.DateISO = transactionDate.Format("2006-01-02")
+		item.SearchText = strings.ToLower(strings.TrimSpace(item.Description + " " + item.CategoryName + " " + item.AccountName))
+		transactions = append(transactions, item)
+	}
+	return transactions, rows.Err()
 }
 
 func isDecimalDotAmount(value string) bool {

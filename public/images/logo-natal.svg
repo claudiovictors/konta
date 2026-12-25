@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 70 78" fill="none">
+    <defs>
+        <linearGradient id="santaHatRed" x1="12" y1="-10" x2="58" y2="12" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#EF4444" />
+            <stop offset="55%" stop-color="#DC2626" />
+            <stop offset="100%" stop-color="#991B1B" />
+        </linearGradient>
+        <linearGradient id="santaBrim" x1="8" y1="6" x2="48" y2="16" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="100%" stop-color="#E5E9F0" />
+        </linearGradient>
+    </defs>
+
+    <!-- Logo base original Konta -->
+    <g id="konta-logo-base">
+        <path
+            d="M32 3C15.984 3 3 15.984 3 32s12.984 29 29 29 29-12.984 29-29S48.016 3 32 3Z"
+            fill="#009B65"
+        />
+        <path
+            d="M44.5 12.5C36 22 25.5 31.5 12 38.5c2.2 8.2 9.8 14.2 19.1 14.2 11 0 19.9-8.9 19.9-19.9 0-8.7-2.8-15.5-6.5-20.3Z"
+            fill="#fff"
+        />
+        <path
+            d="M18 35.5 29 45l20-27"
+            stroke="#009B65"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        />
+    </g>
+
+    <!-- Sombra suave do gorro sobre a logo -->
+    <path
+        d="M9.5 18.5C18 12.6 35.5 11.4 45.5 16.4"
+        stroke="#04472F"
+        stroke-opacity="0.28"
+        stroke-width="3.2"
+        stroke-linecap="round"
+    />
+
+    <!-- Gorro de Papai Noel -->
+    <g id="santa-hat">
+        <!-- Parte vermelha principal -->
+        <path
+            d="M11 11C12.2 -1 22 -10.5 34.8 -10.5C45.2 -10.5 54 -3.2 59 6.6C59.8 8.1 58.6 9.8 56.8 9.4C53.2 8.6 50.8 5 47.4 3.8C45.6 3.2 44.3 5.5 44.6 9.4L11 11Z"
+            fill="url(#santaHatRed)"
+        />
+        <!-- Vincos e brilho sutil -->
+        <path
+            d="M17.5 3.6C20.5 -2.6 26.8 -6.6 34.2 -6.6C38 -6.6 41.4 -5.5 44.2 -3.6"
+            stroke="#FFFFFF"
+            stroke-opacity="0.28"
+            stroke-width="2.2"
+            stroke-linecap="round"
+        />
+        <path
+            d="M44.6 9.4C44.3 5.5 45.6 3.2 47.4 3.8C50.8 5 53.2 8.6 56.8 9.4C52.6 9.8 48.2 9.8 44.6 9.4Z"
+            fill="#7F1D1D"
+            fill-opacity="0.35"
+        />
+        <!-- Pompom branco -->
+        <circle cx="60.8" cy="9.6" r="6" fill="url(#santaBrim)" stroke="#CBD5E1" stroke-width="1" />
+        <circle cx="59.2" cy="7.8" r="2.2" fill="#FFFFFF" fill-opacity="0.9" />
+        <!-- Aba branca felpuda -->
+        <path
+            d="M8.8 17.8C7 17.8 5.8 16 6.4 14.1C7.1 11.4 9.6 9.8 12.2 10.1C17.4 6.5 26 4.6 35 5.4C40.4 5.9 44.6 7.5 47.2 9.5C49 10.9 49.4 13.4 47.9 15C46.5 16.5 44.1 16.6 42.1 15.5C35.2 11.9 20.6 12 12.3 17C11.2 17.6 10 17.8 8.8 17.8Z"
+            fill="url(#santaBrim)"
+            stroke="#CBD5E1"
+            stroke-width="1"
+            stroke-linejoin="round"
+        />
+    </g>
+</svg>
