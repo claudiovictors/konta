@@ -17,18 +17,18 @@ type TransitionController struct {
 	Db *sql.DB
 }
 
-type TransactionView struct {
-	ID            int64
-	Description   string
-	CategoryID    int64
-	CategoryName  string
-	AccountName   string
-	Type          string
-	Amount        float64
+type TransitionTransactionView struct {
+	ID              int64
+	Description     string
+	CategoryID      int64
+	CategoryName    string
+	AccountName     string
+	Type            string
+	Amount          float64
 	AmountFormatted string
-	DateFormatted string
-	DateISO       string
-	SearchText    string
+	DateFormatted   string
+	DateISO         string
+	SearchText      string
 }
 
 func NewTransitionController(database *sql.DB) *TransitionController {
@@ -71,14 +71,17 @@ func (h *TransitionController) Index(c *latte.Ctx) error {
 	}
 
 	return c.Render("pages/transactions", latte.M{
-		"title":      "Movimentações | Konta",
-		"isActive":   isActive,
-		"data":       c.Get("user"),
-		"avatar":     c.Get("avatar"),
-		"now":        utils.FormatDate(time.Now()),
-		"categories": categories,
-		"accounts":   accounts,
-		"transactions": transactions,
+		"title":              "Movimentações | Konta",
+		"isActive":           isActive,
+		"data":               c.Get("user"),
+		"avatar":             c.Get("avatar"),
+		"now":                utils.FormatDate(time.Now()),
+		"categories":         categories,
+		"accounts":           accounts,
+		"transactions":       transactions,
+		"currency":           c.Get("currency"),
+		"inAppNotifications": c.Get("inAppNotifications"),
+		"notifications":      c.Get("notifications"),
 	})
 }
 
@@ -304,7 +307,7 @@ func (h *TransitionController) loadUserAccounts(c *latte.Ctx, userID int64) ([]m
 	return list, rows.Err()
 }
 
-func (h *TransitionController) loadTransactions(c *latte.Ctx, userID int64) ([]TransactionView, error) {
+func (h *TransitionController) loadTransactions(c *latte.Ctx, userID int64) ([]TransitionTransactionView, error) {
 	rows, err := h.Db.QueryContext(
 		c.Context(),
 		`SELECT t.id,
@@ -327,9 +330,9 @@ func (h *TransitionController) loadTransactions(c *latte.Ctx, userID int64) ([]T
 	}
 	defer rows.Close()
 
-	transactions := make([]TransactionView, 0)
+	transactions := make([]TransitionTransactionView, 0)
 	for rows.Next() {
-		var item TransactionView
+		var item TransitionTransactionView
 		var transactionDate time.Time
 		if err := rows.Scan(
 			&item.ID,

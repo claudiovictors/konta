@@ -121,6 +121,25 @@ CREATE TABLE IF NOT EXISTS account_transfers (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- ==========================================================
+-- 8. ORÇAMENTOS MENSAIS POR CATEGORIA
+-- ==========================================================
+CREATE TABLE IF NOT EXISTS budgets (
+   id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+   user_id BIGINT UNSIGNED NOT NULL,
+   category_id BIGINT UNSIGNED NOT NULL,
+   amount DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+   UNIQUE KEY uq_budgets_user_category (user_id, category_id),
+   CONSTRAINT fk_budgets_user
+       FOREIGN KEY (user_id) REFERENCES users(id)
+       ON DELETE CASCADE,
+   CONSTRAINT fk_budgets_category
+       FOREIGN KEY (category_id) REFERENCES categories(id)
+       ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- ==========================================================
 -- 7. SEED DE CATEGORIAS
 -- ==========================================================
 INSERT IGNORE INTO categories (name, type) VALUES

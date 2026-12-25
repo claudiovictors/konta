@@ -112,11 +112,9 @@
       <div class="donut-visual">
         <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Distribuição de despesas por categoria">
           <circle class="donut-track" cx="90" cy="90" r="64" fill="none" stroke-width="28"></circle>
-          <circle class="donut-segment seg-food" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-transport" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-home" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-health" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-others" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
+          {{ range .categoryBreakdown }}
+          <circle class="donut-segment" cx="90" cy="90" r="64" fill="none" stroke="{{ .Color }}" stroke-width="28" stroke-dasharray="{{ .DashLength }} 402.12" stroke-dashoffset="{{ .DashOffset }}"></circle>
+          {{ end }}
         </svg>
         <div class="donut-center">
           <span class="donut-total tabular-nums">
@@ -134,7 +132,7 @@
                 <span class="cat-badge cat-badge-{{ .BadgeClass }}" aria-hidden="true"></span>
                 <span class="legend-name">{{ .Name }}</span>
               </div>
-              <span class="legend-percent tabular-nums">{{ .AmountFormatted }}</span>
+              <span class="legend-percent tabular-nums">{{ .PercentFormatted }} · {{ .AmountFormatted }}</span>
             </li>
           {{ end }}
         {{ else }}
@@ -174,14 +172,11 @@
       <line class="chart-grid-line" x1="20" y1="35" x2="660" y2="35"></line>
       <line class="chart-grid-line" x1="20" y1="85" x2="660" y2="85"></line>
       <line class="chart-grid-line" x1="20" y1="135" x2="660" y2="135"></line>
-      <path d="M40 155 L164 155 L288 155 L412 155 L536 155 L640 155 L640 155 L40 155 Z" fill="url(#trendAreaFill)"></path>
-      <path class="trend-line-path" d="M40 155 L164 155 L288 155 L412 155 L536 155 L640 155" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
-      <circle class="trend-point" cx="40" cy="155" r="5"></circle>
-      <circle class="trend-point" cx="164" cy="155" r="5"></circle>
-      <circle class="trend-point" cx="288" cy="155" r="5"></circle>
-      <circle class="trend-point" cx="412" cy="155" r="5"></circle>
-      <circle class="trend-point" cx="536" cy="155" r="5"></circle>
-      <circle class="trend-point is-active" cx="640" cy="155" r="6"></circle>
+      {{ if .trendArea }}<path d="{{ .trendArea }}" fill="url(#trendAreaFill)"></path>{{ end }}
+      {{ if .trendPath }}<path class="trend-line-path" d="{{ .trendPath }}" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>{{ end }}
+      {{ range .trendPoints }}
+      <circle class="trend-point{{ if .Active }} is-active{{ end }}" cx="{{ .X }}" cy="{{ .Y }}" r="{{ if .Active }}6{{ else }}5{{ end }}"></circle>
+      {{ end }}
     </svg>
 
     <div class="line-chart-labels">

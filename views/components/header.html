@@ -117,6 +117,7 @@
       </svg>
     </button>
 
+    {{ if .inAppNotifications }}
     <!-- Dropdown de Notificações -->
     <div class="dropdown" data-dropdown="notifications">
       <button
@@ -160,87 +161,25 @@
           </button>
         </div>
         <ul class="notification-list" id="notification-list">
+          {{ range .notifications }}
           <li class="notification-item is-unread">
-            <span
-              class="notification-icon notification-icon-warning"
-              aria-hidden="true"
-            >
-              <svg
-                class="icon icon-sm"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"
-                ></path>
-                <path d="M12 9v4"></path>
-                <path d="M12 17h.01"></path>
-              </svg>
-            </span>
+            <span class="notification-icon notification-icon-{{ .Kind }}" aria-hidden="true"></span>
             <div class="notification-content">
-              <p class="notification-text">
-                Orçamento de <strong>Alimentação</strong> atingiu 80% do limite
-                mensal.
-              </p>
-              <span class="notification-time">Hoje · 09:15</span>
+              <p class="notification-text">{{ .Text }}</p>
+              <span class="notification-time">{{ .Time }}</span>
             </div>
           </li>
-          <li class="notification-item is-unread">
-            <span
-              class="notification-icon notification-icon-success"
-              aria-hidden="true"
-            >
-              <svg
-                class="icon icon-sm"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                <polyline points="22 4 12 14.01 9 11.01"></polyline>
-              </svg>
-            </span>
+          {{ else }}
+          <li class="notification-item">
             <div class="notification-content">
-              <p class="notification-text">
-                Receita de <strong>0,00 Kz</strong> creditada no Banco BAI.
-              </p>
-              <span class="notification-time">10/12/2026</span>
+              <p class="notification-text">Sem notificações novas.</p>
             </div>
           </li>
-          <li class="notification-item is-unread">
-            <span
-              class="notification-icon notification-icon-info"
-              aria-hidden="true"
-            >
-              <svg
-                class="icon icon-sm"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
-              </svg>
-            </span>
-            <div class="notification-content">
-              <p class="notification-text">
-                Lembrete: Pagamento de energia ENDE previsto para esta semana.
-              </p>
-              <span class="notification-time">08/12/2026</span>
-            </div>
-          </li>
+          {{ end }}
         </ul>
       </div>
     </div>
+    {{ end }}
 
     <!-- Dropdown de Perfil -->
     <div class="dropdown" data-dropdown="profile">

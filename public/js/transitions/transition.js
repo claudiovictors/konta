@@ -75,6 +75,9 @@ if (formTransition) {
         if (expenseButton) expenseButton.click();
         const closeButton = document.querySelector("#transaction-modal [data-modal-close]");
         if (closeButton) closeButton.click();
+        window.setTimeout(function () {
+          window.location.reload();
+        }, 350);
         return;
       }
 

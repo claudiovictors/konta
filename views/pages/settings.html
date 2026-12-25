@@ -41,7 +41,7 @@
             </svg>
           </span>
         </label>
-        <input type="file" name="avatar" id="avatar" hidden>
+        <input type="file" name="avatar" id="avatar" accept="image/*" hidden>
         <div class="settings-profile-meta">
           <strong class="settings-profile-name">{{ .data.Name }}</strong>
           <span class="settings-profile-email">{{ .data.Email }}</span>
@@ -92,9 +92,7 @@
       <div class="settings-row">
         <div class="settings-row-info">
           <span class="settings-row-label">Moeda principal</span>
-          <span class="settings-row-desc"
-            >Valores apresentados em Kwanza angolano</span
-          >
+          <span class="settings-row-desc" id="currency-description">Moeda utilizada nos valores apresentados</span>
         </div>
         <div class="settings-row-control">
           <select
@@ -102,8 +100,21 @@
             class="form-select form-select-sm"
             aria-label="Moeda principal"
             data-pref-select="Moeda"
+            data-default-currency="{{ .preferences.Currency }}"
+            name="currency"
           >
-            <option value="AOA" selected>Kwanza (Kz)</option>
+            <option value="USD">Dólar americano (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="GBP">Libra esterlina (GBP)</option>
+            <option value="BRL">Real brasileiro (BRL)</option>
+            <option value="CAD">Dólar canadense (CAD)</option>
+            <option value="AUD">Dólar australiano (AUD)</option>
+            <option value="JPY">Iene japonês (JPY)</option>
+            <option value="CNY">Yuan chinês (CNY)</option>
+            <option value="INR">Rúpia indiana (INR)</option>
+            <option value="CHF">Franco suíço (CHF)</option>
+            <option value="ZAR">Rand sul-africano (ZAR)</option>
+            <option value="AOA">Kwanza angolano (AOA)</option>
           </select>
         </div>
       </div>
@@ -111,7 +122,7 @@
       <div class="settings-row">
         <div class="settings-row-info">
           <span class="settings-row-label">Idioma</span>
-          <span class="settings-row-desc">Português de Angola (pt-AO)</span>
+          <span class="settings-row-desc" id="language-description">Idioma da aplicação</span>
         </div>
         <div class="settings-row-control">
           <select
@@ -119,8 +130,13 @@
             class="form-select form-select-sm"
             aria-label="Idioma"
             data-pref-select="Idioma"
+            data-default-language="{{ .preferences.Language }}"
+            name="language"
           >
-            <option value="pt-AO" selected>Português (Angola)</option>
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
           </select>
         </div>
       </div>
@@ -169,8 +185,12 @@
             class="form-select form-select-sm"
             aria-label="Formato de data"
             data-pref-select="Formato de data"
+            data-default-date-format="{{ .preferences.DateFormat }}"
+            name="date_format"
           >
-            <option value="DD/MM/YYYY" selected>DD/MM/AAAA</option>
+            <option value="DD/MM/YYYY">DD/MM/AAAA</option>
+            <option value="MM/DD/YYYY">MM/DD/AAAA</option>
+            <option value="YYYY-MM-DD">AAAA-MM-DD</option>
           </select>
         </div>
       </div>
@@ -189,15 +209,30 @@
       <div class="settings-row">
         <div class="settings-row-info">
           <span class="settings-row-label">Notificações de orçamento</span>
-          <span class="settings-row-desc"
-            >Receber alertas quando atingir 0% do limite mensal</span
-          >
+          <span class="settings-row-desc">Receber alertas no sistema</span>
         </div>
         <label class="switch">
           <input
             type="checkbox"
-            checked
+            id="in-app-notifications"
+            {{ if .preferences.InAppNotifications }}checked{{ end }}
             data-ui-switch="Notificações de orçamento"
+          />
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <span class="settings-row-label">Notificações por e-mail</span>
+          <span class="settings-row-desc">Receber alertas importantes no seu e-mail</span>
+        </div>
+        <label class="switch">
+          <input
+            type="checkbox"
+            id="email-notifications"
+            {{ if .preferences.EmailNotifications }}checked{{ end }}
+            data-ui-switch="Notificações por e-mail"
           />
           <span class="switch-slider"></span>
         </label>
@@ -221,9 +256,9 @@
 
     <form
       class="settings-form"
-      action="/settings"
+      action="/settings/password"
       method="post"
-      data-ui-form="password"
+      id="password-settings-form"
     >
       <h3 class="settings-subheading">Alterar palavra-passe</h3>
       <div class="form-row-2">
@@ -237,7 +272,6 @@
               id="current-password"
               name="current_password"
               class="form-input"
-              placeholder="••••••••"
               required
             />
             <button
@@ -290,7 +324,6 @@
               id="new-password"
               name="new_password"
               class="form-input"
-              placeholder="Mínimo 8 caracteres"
               required
             />
             <button
@@ -354,7 +387,7 @@
           Terminar a sessão actual neste dispositivo.
         </p>
       </div>
-      <a href="/" class="btn btn-danger-soft">
+      <a href="/logout" class="btn btn-danger-soft">
         <svg
           class="icon icon-sm"
           viewBox="0 0 24 24"

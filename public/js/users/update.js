@@ -1,56 +1,56 @@
-const form = document.querySelector(".settings-form");
+(function () {
+    "use strict";
 
-if (form) {
+    const form = document.querySelector('.settings-form[action="/users/update"]');
+    if (!form) return;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    const defaultLabel = submitButton?.innerHTML;
+
+    // Toggle the submit button loading state.
+    const setLoading = (loading) => {
+        if (!submitButton) return;
+
+        submitButton.disabled = loading;
+        submitButton.innerHTML = loading
+            ? '<span class="auth-button-spinner" aria-hidden="true"></span><span>A guardar alterações...</span>'
+            : defaultLabel;
+    };
+
+    const showError = (message) => {
+        setLoading(false);
+        window.showToast(message, "danger");
+    };
+
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-
-        const xhr = new XMLHttpRequest();
-        const submitButton = form.querySelector('button[type="submit"]');
-
-        const defaultLabel = submitButton?.innerHTML;
-
-        // Toggle the submit button loading state.
-        const setLoading = (loading) => {
-            if (!submitButton) return;
-
-            submitButton.disabled = loading;
-
-            submitButton.innerHTML = loading
-                ? '<span class="auth-button-spinner" aria-hidden="true"></span><span>A guardar alterações...</span>'
-                : defaultLabel;
-        };
-
         setLoading(true);
 
-        xhr.open("POST", "/users/update", true);
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", form.action, true);
+        xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
 
         xhr.onload = () => {
-            setLoading(false);
-
-            if (xhr.status !== 200) {
-                window.alert("Não foi possível actualizar o perfil. Tente novamente.");
+            let data = {};
+            try {
+                data = JSON.parse(xhr.responseText);
+            } catch (error) {
+                showError("Não foi possível processar a resposta do servidor.");
                 return;
             }
 
-            try {
-                const data = JSON.parse(xhr.responseText);
-
-                if (data.status === "success") {
-                    window.location.reload();
-                    return;
-                }
-
-                window.alert(data.message || "Não foi possível guardar as alterações.");
-            } catch (error) {
-                window.alert("Não foi possível processar a resposta do servidor.");
+            if (xhr.status !== 200 || data.status !== "success") {
+                showError(data.message || "Não foi possível actualizar o perfil. Tente novamente.");
+                return;
             }
+
+            window.showToast(data.message || "Perfil actualizado.", "success");
+            // Wait so the toast can be read before reloading.
+            setTimeout(() => window.location.reload(), 1200);
         };
 
-        xhr.onerror = () => {
-            setLoading(false);
-            window.alert("Não foi possível estabelecer ligação ao servidor.");
-        };
+        xhr.onerror = () => showError("Não foi possível estabelecer ligação ao servidor.");
 
         xhr.send(new FormData(form));
     });
-}
+})();

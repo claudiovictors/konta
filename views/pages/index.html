@@ -140,11 +140,9 @@
       <div class="donut-visual">
         <svg class="donut-svg" viewBox="0 0 180 180" role="img" aria-label="Gráfico circular de despesas por categoria">
           <circle class="donut-track" cx="90" cy="90" r="64" fill="none" stroke-width="28"></circle>
-          <circle class="donut-segment seg-food" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-transport" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-home" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-health" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
-          <circle class="donut-segment seg-others" cx="90" cy="90" r="64" fill="none" stroke-width="28" stroke-dasharray="0 402.12" stroke-dashoffset="0"></circle>
+          {{ range .categoryBreakdown }}
+          <circle class="donut-segment" cx="90" cy="90" r="64" fill="none" stroke="{{ .Color }}" stroke-width="28" stroke-dasharray="{{ .DashLength }} 402.12" stroke-dashoffset="{{ .DashOffset }}"></circle>
+          {{ end }}
         </svg>
         <div class="donut-center">
           <span class="donut-total tabular-nums">{{ .summary.MonthExpenseTotal }}</span>
@@ -153,41 +151,17 @@
       </div>
 
       <ul class="category-legend">
+        {{ range .categoryBreakdown }}
         <li class="legend-item">
           <div class="legend-label-group">
-            <span class="cat-badge cat-badge-food" aria-hidden="true"></span>
-            <span class="legend-name">Alimentação</span>
+            <span class="cat-badge cat-badge-{{ .BadgeClass }}" aria-hidden="true"></span>
+            <span class="legend-name">{{ .Name }}</span>
           </div>
-          <span class="legend-percent tabular-nums">0%</span>
+          <span class="legend-percent tabular-nums">{{ .PercentFormatted }}</span>
         </li>
-        <li class="legend-item">
-          <div class="legend-label-group">
-            <span class="cat-badge cat-badge-transport" aria-hidden="true"></span>
-            <span class="legend-name">Transporte</span>
-          </div>
-          <span class="legend-percent tabular-nums">0%</span>
-        </li>
-        <li class="legend-item">
-          <div class="legend-label-group">
-            <span class="cat-badge cat-badge-home" aria-hidden="true"></span>
-            <span class="legend-name">Casa</span>
-          </div>
-          <span class="legend-percent tabular-nums">0%</span>
-        </li>
-        <li class="legend-item">
-          <div class="legend-label-group">
-            <span class="cat-badge cat-badge-health" aria-hidden="true"></span>
-            <span class="legend-name">Saúde</span>
-          </div>
-          <span class="legend-percent tabular-nums">0%</span>
-        </li>
-        <li class="legend-item">
-          <div class="legend-label-group">
-            <span class="cat-badge cat-badge-others" aria-hidden="true"></span>
-            <span class="legend-name">Outros</span>
-          </div>
-          <span class="legend-percent tabular-nums">0%</span>
-        </li>
+        {{ else }}
+        <li class="legend-item"><span class="legend-name">Sem despesas no período</span></li>
+        {{ end }}
       </ul>
     </div>
   </article>

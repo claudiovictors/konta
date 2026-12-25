@@ -2,377 +2,81 @@
 <section class="page-header">
   <div class="page-header-text">
     <h1 class="page-title">Orçamentos</h1>
-    <p class="page-description">
-      Defina limites mensais por categoria e acompanhe os seus gastos.
-    </p>
+    <p class="page-description">Defina limites mensais por categoria e acompanhe os seus gastos.</p>
   </div>
   <div class="page-header-actions">
-    <button
-      type="button"
-      class="btn btn-primary"
-      data-modal-open="budget-modal"
-    >
-      <svg
-        class="icon icon-sm"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M5 12h14"></path>
-        <path d="M12 5v14"></path>
-      </svg>
-      <span>Novo Orçamento</span>
+    <button type="button" class="btn btn-primary" data-modal-open="budget-modal">
+      <span>+</span><span>Novo Orçamento</span>
     </button>
   </div>
 </section>
 
-<!-- Resumo Mensal -->
 <section class="summary-grid" aria-label="Resumo do orçamento mensal">
   <article class="summary-card summary-card-balance">
-    <div class="summary-card-head">
-      <div class="summary-card-title-group">
-        <span class="summary-icon summary-icon-balance" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
-            ></path>
-            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
-          </svg>
-        </span>
-        <span class="summary-card-label">Orçamento Total</span>
-      </div>
-    </div>
-    <div class="summary-card-value tabular-nums">0 Kz</div>
+    <div class="summary-card-head"><span class="summary-card-label">Orçamento Total</span></div>
+    <div class="summary-card-value tabular-nums">{{ .summary.TotalBudgetFormatted }}</div>
     <p class="summary-card-note">Limite mensal definido</p>
   </article>
-
   <article class="summary-card summary-card-expense">
-    <div class="summary-card-head">
-      <div class="summary-card-title-group">
-        <span class="summary-icon summary-icon-expense" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 5v14"></path>
-            <path d="m19 12-7 7-7-7"></path>
-          </svg>
-        </span>
-        <span class="summary-card-label">Total Gasto</span>
-      </div>
-    </div>
-    <div class="summary-card-value tabular-nums">0 Kz</div>
-    <p class="summary-card-note tabular-nums">0% utilizado este mês</p>
+    <div class="summary-card-head"><span class="summary-card-label">Total Gasto</span></div>
+    <div class="summary-card-value tabular-nums">{{ .summary.TotalSpentFormatted }}</div>
+    <p class="summary-card-note tabular-nums">{{ .summary.UsedPercent }}% utilizado este mês</p>
   </article>
-
   <article class="summary-card summary-card-income">
-    <div class="summary-card-head">
-      <div class="summary-card-title-group">
-        <span class="summary-icon summary-icon-income" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-            <polyline points="22 4 12 14.01 9 11.01"></polyline>
-          </svg>
-        </span>
-        <span class="summary-card-label">Disponível Restante</span>
-      </div>
-    </div>
-    <div class="summary-card-value tabular-nums">0 Kz</div>
+    <div class="summary-card-head"><span class="summary-card-label">Disponível Restante</span></div>
+    <div class="summary-card-value tabular-nums">{{ .summary.RemainingFormatted }}</div>
     <p class="summary-card-note">Dentro do plano mensal</p>
   </article>
 </section>
 
-<!-- Cartões de Orçamento por Categoria -->
 <section class="budgets-grid" aria-label="Orçamentos por categoria">
+  {{ range .budgets }}
   <article class="card budget-card">
     <div class="budget-card-head">
       <div class="budget-category">
-        <span class="cat-icon cat-icon-food" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
-            <path d="M7 2v20"></path>
-            <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
-          </svg>
-        </span>
         <div>
-          <h2 class="budget-title">Alimentação</h2>
-          <span class="budget-subtitle">Supermercado e refeições</span>
+          <h2 class="budget-title">{{ .CategoryName }}</h2>
+          <span class="budget-subtitle">Orçamento mensal</span>
         </div>
       </div>
-      <span class="budget-percent budget-percent-warning tabular-nums"
-        >0%</span
-      >
+      <span class="budget-percent tabular-nums">{{ .UsedPercent }}%</span>
     </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Alimentação"
-    >
-      <div class="progress-fill progress-warning" style="width: 0%"></div>
+    <div class="progress-track" role="progressbar" aria-valuenow="{{ .UsedPercent }}" aria-valuemin="0" aria-valuemax="100" aria-label="Orçamento de {{ .CategoryName }}">
+      <div class="progress-fill {{ if ge .UsedPercent 100 }}progress-danger{{ else if ge .UsedPercent 80 }}progress-warning{{ else }}progress-ok{{ end }}" style="width: {{ .ProgressWidth }}%"></div>
     </div>
     <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining tabular-nums">Restam 0 Kz</span>
+      <span class="budget-spent tabular-nums"><strong>{{ .SpentFormatted }}</strong> gastos de {{ .LimitFormatted }}</span>
+      <span class="budget-remaining tabular-nums {{ if .IsExceeded }}is-warning{{ end }}">{{ if .IsExceeded }}Excedido em {{ .ExceededFormatted }}{{ else }}Restam {{ .RemainingFormatted }}{{ end }}</span>
     </div>
   </article>
-
-  <article class="card budget-card">
-    <div class="budget-card-head">
-      <div class="budget-category">
-        <span class="cat-icon cat-icon-transport" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M8 6v6"></path>
-            <path d="M15 6v6"></path>
-            <path d="M2 12h19.6"></path>
-            <path
-              d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"
-            ></path>
-            <circle cx="7" cy="18" r="2"></circle>
-            <circle cx="16" cy="18" r="2"></circle>
-          </svg>
-        </span>
-        <div>
-          <h2 class="budget-title">Transporte</h2>
-          <span class="budget-subtitle">Combustível e táxi</span>
-        </div>
-      </div>
-      <span class="budget-percent budget-percent-ok tabular-nums">0%</span>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Transporte"
-    >
-      <div class="progress-fill progress-ok" style="width: 0%"></div>
-    </div>
-    <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining tabular-nums">Restam 0 Kz</span>
+  {{ else }}
+  <article class="card budget-card budget-card-empty">
+    <div class="empty-state">
+      <h2 class="empty-state-title">Nenhum orçamento definido</h2>
+      <p class="empty-state-text">Crie um orçamento mensal por categoria.</p>
     </div>
   </article>
-
-  <article class="card budget-card">
-    <div class="budget-card-head">
-      <div class="budget-category">
-        <span class="cat-icon cat-icon-home" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        </span>
-        <div>
-          <h2 class="budget-title">Casa</h2>
-          <span class="budget-subtitle">Energia ENDE, água e gás</span>
-        </div>
-      </div>
-      <span class="budget-percent budget-percent-danger tabular-nums">0%</span>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Casa"
-    >
-      <div class="progress-fill progress-danger" style="width: 0%"></div>
-    </div>
-    <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining is-warning tabular-nums"
-        >Restam 0 Kz</span
-      >
-    </div>
-  </article>
-
-  <article class="card budget-card">
-    <div class="budget-card-head">
-      <div class="budget-category">
-        <span class="cat-icon cat-icon-health" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-            ></path>
-          </svg>
-        </span>
-        <div>
-          <h2 class="budget-title">Saúde</h2>
-          <span class="budget-subtitle">Farmácia e consultas</span>
-        </div>
-      </div>
-      <span class="budget-percent budget-percent-ok tabular-nums">0%</span>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Saúde"
-    >
-      <div class="progress-fill progress-ok" style="width: 0%"></div>
-    </div>
-    <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining tabular-nums">Restam 0 Kz</span>
-    </div>
-  </article>
-
-  <article class="card budget-card">
-    <div class="budget-card-head">
-      <div class="budget-category">
-        <span class="cat-icon cat-icon-education" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-          </svg>
-        </span>
-        <div>
-          <h2 class="budget-title">Educação</h2>
-          <span class="budget-subtitle">Livros e propinas</span>
-        </div>
-      </div>
-      <span class="budget-percent budget-percent-ok tabular-nums">0%</span>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Educação"
-    >
-      <div class="progress-fill progress-ok" style="width: 0%"></div>
-    </div>
-    <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining tabular-nums">Restam 0 Kz</span>
-    </div>
-  </article>
-
-  <article class="card budget-card">
-    <div class="budget-card-head">
-      <div class="budget-category">
-        <span class="cat-icon cat-icon-leisure" aria-hidden="true">
-          <svg
-            class="icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
-            <line x1="9" x2="9.01" y1="9" y2="9"></line>
-            <line x1="15" x2="15.01" y1="9" y2="9"></line>
-          </svg>
-        </span>
-        <div>
-          <h2 class="budget-title">Lazer</h2>
-          <span class="budget-subtitle">Passeios e família</span>
-        </div>
-      </div>
-      <span class="budget-percent budget-percent-ok tabular-nums">0%</span>
-    </div>
-    <div
-      class="progress-track"
-      role="progressbar"
-      aria-valuenow="0"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-label="Orçamento de Lazer"
-    >
-      <div class="progress-fill progress-ok" style="width: 0%"></div>
-    </div>
-    <div class="budget-footer">
-      <span class="budget-spent tabular-nums"
-        ><strong>0 Kz</strong> gastos de 0 Kz</span
-      >
-      <span class="budget-remaining tabular-nums">Restam 0 Kz</span>
-    </div>
-  </article>
+  {{ end }}
 </section>
+
+<div class="modal-overlay" id="budget-modal" role="dialog" aria-modal="true" hidden>
+  <form class="modal-card" id="budget-form" action="/budgets" method="post">
+    <div class="modal-header"><h2 class="modal-title">Novo Orçamento</h2></div>
+    <div class="form-group">
+      <label for="budget-category" class="form-label">Categoria</label>
+      <select id="budget-category" name="category_id" class="form-select" required>
+        <option value="">Seleccione uma categoria</option>
+        {{ range .categories }}{{ if eq .Type "expense" }}<option value="{{ .ID }}">{{ .Name }}</option>{{ end }}{{ end }}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="budget-limit" class="form-label">Limite mensal (Kz)</label>
+      <input id="budget-limit" name="amount" type="text" class="form-input" required />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-modal-close>Cancelar</button>
+      <button type="submit" class="btn btn-primary">Guardar orçamento</button>
+    </div>
+  </form>
+</div>
 {{ end }}

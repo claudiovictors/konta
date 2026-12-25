@@ -80,8 +80,11 @@ func main() {
 	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(10, time.Minute)).POST("/transactions", transi.Store)
 
 	app.With(middlewares.AuthMiddleware(db)).GET("/budgets", budget.Index)
+	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(15, time.Minute)).POST("/budgets", budget.Store)
 	app.With(middlewares.AuthMiddleware(db)).GET("/reports", report.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/settings", setting.Index)
+	app.With(middlewares.AuthMiddleware(db)).POST("/settings/preferences", setting.UpdatePreferences)
+	app.With(middlewares.AuthMiddleware(db)).POST("/settings/password", setting.UpdatePassword)
 
 	// Update & Delete Profile
 	app.With(middlewares.AuthMiddleware(db)).POST("/users/update", profile.Update)

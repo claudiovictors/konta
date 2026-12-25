@@ -1,5 +1,7 @@
 User-agent: *
+Allow: /
 Allow: /login
+Allow: /register
 Disallow: /transactions
 Disallow: /budgets
 Disallow: /reports

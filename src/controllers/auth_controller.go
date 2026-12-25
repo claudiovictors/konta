@@ -152,7 +152,7 @@ func (a *AuthController) Store(c *latte.Ctx) error {
 
 	return c.JSON(latte.M{
 		"status":   "success",
-		"redirect": "/dashboard",
+		"redirect": "/settings",
 		"message":  "A sua conta foi criada com sucesso!",
 	})
 }

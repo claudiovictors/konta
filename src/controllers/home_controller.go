@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"math"
+	"strings"
 	"time"
 
 	latte "github.com/claudiovictors/lattego"
@@ -35,6 +36,18 @@ type DashboardSummary struct {
 	IncomeTrendUp     bool
 	ExpenseTrendUp    bool
 	MonthExpenseTotal string
+}
+
+type CategoryBreakdown struct {
+	Name             string
+	Amount           float64
+	AmountFormatted  string
+	Percent          float64
+	PercentFormatted string
+	DashLength       float64
+	DashOffset       float64
+	BadgeClass       string
+	Color            string
 }
 
 func NewHomeController(database *sql.DB) *HomeController {
@@ -69,18 +82,26 @@ func (h *HomeController) Index(c *latte.Ctx) error {
 		fmt.Println("home summary error:", err)
 		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível calcular os totais."})
 	}
+	categoryBreakdown, err := h.loadCategoryBreakdown(c, userID)
+	if err != nil {
+		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível calcular despesas por categoria."})
+	}
 
 	return c.Render("pages/index", latte.M{
-		"title":        "Início | Gestor de Finanças",
-		"isActive":     c.Path(),
-		"data":         c.Get("user"),
-		"avatar":       c.Get("avatar"),
-		"now":          utils.FormatDate(time.Now()),
-		"greeting":     utils.Greeting(),
-		"categories":   categories,
-		"accounts":     accounts,
-		"transactions": transactions,
-		"summary":      summary,
+		"title":              "Início | Gestor de Finanças",
+		"isActive":           c.Path(),
+		"data":               c.Get("user"),
+		"avatar":             c.Get("avatar"),
+		"now":                utils.FormatDate(time.Now()),
+		"greeting":           utils.Greeting(),
+		"categories":         categories,
+		"accounts":           accounts,
+		"transactions":       transactions,
+		"summary":            summary,
+		"categoryBreakdown":  categoryBreakdown,
+		"currency":           c.Get("currency"),
+		"inAppNotifications": c.Get("inAppNotifications"),
+		"notifications":      c.Get("notifications"),
 	})
 }
 
@@ -236,4 +257,69 @@ func pctChange(prev, curr float64) float64 {
 		return 100
 	}
 	return math.Round(((curr - prev) / math.Abs(prev)) * 100)
+}
+
+func (h *HomeController) loadCategoryBreakdown(c *latte.Ctx, userID int64) ([]CategoryBreakdown, error) {
+	now := time.Now()
+	start := time.Date(now.Year(), now.Month(), 1, 0, 0, 0, 0, now.Location()).Format("2006-01-02")
+	end := time.Date(now.Year(), now.Month()+1, 1, 0, 0, 0, 0, now.Location()).Format("2006-01-02")
+	rows, err := h.Db.QueryContext(c.Context(),
+		`SELECT COALESCE(c.name, 'Sem categoria'), COALESCE(SUM(t.amount), 0)
+		 FROM transactions t
+		 LEFT JOIN categories c ON c.id = t.category_id
+		 WHERE t.user_id = ? AND t.type = 'expense' AND t.transaction_date >= ? AND t.transaction_date < ?
+		 GROUP BY c.id, c.name
+		 HAVING SUM(t.amount) > 0
+		 ORDER BY SUM(t.amount) DESC`,
+		userID, start, end)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	items := make([]CategoryBreakdown, 0)
+	total := 0.0
+	for rows.Next() {
+		var item CategoryBreakdown
+		if err := rows.Scan(&item.Name, &item.Amount); err != nil {
+			return nil, err
+		}
+		total += item.Amount
+		items = append(items, item)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+
+	const circumference = 402.12
+	offset := 0.0
+	colors := []string{"#16865D", "#F59E0B", "#3B82F6", "#EF4444", "#8B5CF6", "#06B6D4", "#EC4899"}
+	for i := range items {
+		if total > 0 {
+			items[i].Percent = items[i].Amount / total * 100
+		}
+		items[i].PercentFormatted = fmt.Sprintf("%.1f%%", items[i].Percent)
+		items[i].AmountFormatted = utils.FormatKz(items[i].Amount)
+		items[i].DashLength = circumference * items[i].Percent / 100
+		items[i].DashOffset = -offset
+		items[i].BadgeClass = categoryBadgeClass(items[i].Name)
+		items[i].Color = colors[i%len(colors)]
+		offset += items[i].DashLength
+	}
+	return items, nil
+}
+
+func categoryBadgeClass(name string) string {
+	switch strings.ToLower(name) {
+	case "alimentação", "alimentacao":
+		return "food"
+	case "transporte":
+		return "transport"
+	case "habitação", "habitacao", "casa":
+		return "home"
+	case "saúde", "saude":
+		return "health"
+	default:
+		return "others"
+	}
 }

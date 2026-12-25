@@ -229,6 +229,9 @@ func (a *AccountsController) Index(c *latte.Ctx) error {
 		"activeAccounts":     activeAccounts,
 		"inactiveAccounts":   inactiveAccounts,
 		"recentTransactions": recent,
+		"currency":           c.Get("currency"),
+		"inAppNotifications": c.Get("inAppNotifications"),
+		"notifications":      c.Get("notifications"),
 	})
 }
 

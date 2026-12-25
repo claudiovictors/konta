@@ -7,6 +7,37 @@
 
     var THEME_STORAGE_KEY = "konta_theme";
     var PRIVACY_STORAGE_KEY = "konta_balance_hidden";
+    var CURRENCY_STORAGE_KEY = "konta_currency";
+
+    function initCurrencyDisplay() {
+        var currency = document.body.getAttribute("data-currency") || "USD";
+        try {
+            var stored = window.localStorage.getItem(CURRENCY_STORAGE_KEY);
+            if (stored) currency = stored;
+        } catch (err) {}
+        var symbols = {
+            USD: "$", EUR: "€", GBP: "£", BRL: "R$", CAD: "$",
+            AUD: "$", JPY: "¥", CNY: "¥", INR: "₹", CHF: "CHF", ZAR: "R", AOA: "Kz"
+        };
+        var symbol = symbols[currency] || currency;
+        if (symbol === "Kz") return;
+        document.querySelectorAll("[data-sensitive-value]").forEach(function (el) {
+            var original = el.getAttribute("data-sensitive-value");
+            if (original) el.setAttribute("data-sensitive-value", original.replace(/\s*Kz\b/g, " " + symbol).trim());
+        });
+        document.querySelectorAll("[title]").forEach(function (el) {
+            var title = el.getAttribute("title");
+            if (title && /\bKz\b/.test(title)) el.setAttribute("title", title.replace(/\s*Kz\b/g, " " + symbol));
+        });
+        var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        var nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(function (node) {
+            if (/\bKz\b/.test(node.nodeValue || "")) {
+                node.nodeValue = (node.nodeValue || "").replace(/\s*Kz\b/g, " " + symbol);
+            }
+        });
+    }
 
     /* =========================================
        1. TOAST NOTIFICATIONS
@@ -146,7 +177,7 @@
     function applyBalanceVisibility(hidden) {
         document.querySelectorAll("[data-sensitive-value]").forEach(function (el) {
             var original = el.getAttribute("data-sensitive-value");
-            el.textContent = hidden ? "•••••• Kz" : original;
+            el.textContent = hidden ? "0,00" : original;
         });
 
         document.querySelectorAll("[data-balance-toggle]").forEach(function (btn) {
@@ -279,9 +310,29 @@
                 if (badge) {
                     badge.hidden = true;
                 }
+                try { window.localStorage.setItem("konta_notifications_read", "true"); } catch (err) {}
                 showToast("Notificações marcadas como lidas.");
             });
         }
+
+        if (window.localStorage.getItem("konta_notifications_read") === "true") {
+            document.querySelectorAll(".notification-item").forEach(function (item) {
+                item.classList.remove("is-unread");
+            });
+            var storedBadge = document.getElementById("notification-badge");
+            if (storedBadge) storedBadge.hidden = true;
+        }
+        document.querySelectorAll(".notification-item").forEach(function (item) {
+            item.addEventListener("click", function () {
+                item.classList.remove("is-unread");
+                var unread = document.querySelectorAll(".notification-item.is-unread").length;
+                var badge = document.getElementById("notification-badge");
+                if (badge) {
+                    badge.textContent = String(unread);
+                    badge.hidden = unread === 0;
+                }
+            });
+        });
     }
 
     /* =========================================
@@ -717,13 +768,8 @@ function applyFestiveBrandLogo(season) {
     }
 
     if (document.body.classList.contains("auth-body")) {
-        document.body.style.backgroundImage =
-            'linear-gradient(rgba(255,255,255,.72), rgba(255,255,255,.72)), url("' +
-            (season.id === "natal" ? "/images/natal-banner.jpg" : "/images/ano-novo-banner.jpg") +
-            '"), radial-gradient(circle at 18% 15%, rgba(22, 134, 93, 0.08), transparent 42%)';
-        document.body.style.backgroundSize = "cover";
-        document.body.style.backgroundPosition = "center";
-        document.body.style.backgroundAttachment = "fixed";
+        document.body.style.background = "#ffffff";
+        document.body.style.backgroundImage = "none";
     }
 }
 
@@ -866,6 +912,7 @@ function initSeasonalGreeting() {
     ========================================= */
     document.addEventListener("DOMContentLoaded", function () {
         initTheme();
+        initCurrencyDisplay();
         initBalancePrivacy();
         initSidebar();
         initDropdowns();
