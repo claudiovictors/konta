@@ -30,9 +30,6 @@ func (h *SettingsController) Index(c *latte.Ctx) error {
 	if err != nil {
 		return c.Redirect("/", 302)
 	}
-	if err := h.ensurePreferencesTable(c); err != nil {
-		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível preparar as preferências."})
-	}
 	preferences, err := h.loadPreferences(c, userID)
 	if err != nil {
 		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível carregar as preferências."})
@@ -56,24 +53,6 @@ func (h *SettingsController) Index(c *latte.Ctx) error {
 	})
 }
 
-func (h *SettingsController) ensurePreferencesTable(c *latte.Ctx) error {
-	_, err := h.Db.ExecContext(c.Context(), `CREATE TABLE IF NOT EXISTS user_preferences (
-		user_id BIGINT UNSIGNED PRIMARY KEY,
-		currency VARCHAR(10) NOT NULL DEFAULT 'USD',
-		language VARCHAR(10) NOT NULL DEFAULT 'en',
-		date_format VARCHAR(20) NOT NULL DEFAULT 'YYYY-MM-DD',
-		in_app_notifications TINYINT(1) NOT NULL DEFAULT 1,
-		email_notifications TINYINT(1) NOT NULL DEFAULT 0,
-		CONSTRAINT fk_user_preferences_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
-	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`)
-	if err != nil {
-		return err
-	}
-	_, _ = h.Db.ExecContext(c.Context(), "ALTER TABLE user_preferences ADD COLUMN in_app_notifications TINYINT(1) NOT NULL DEFAULT 1")
-	_, _ = h.Db.ExecContext(c.Context(), "ALTER TABLE user_preferences ADD COLUMN email_notifications TINYINT(1) NOT NULL DEFAULT 0")
-	return nil
-}
-
 func (h *SettingsController) loadPreferences(c *latte.Ctx, userID int64) (UserPreferences, error) {
 	preferences := UserPreferences{Currency: "USD", Language: "en", DateFormat: "YYYY-MM-DD", InAppNotifications: true}
 	err := h.Db.QueryRowContext(c.Context(),
@@ -90,9 +69,6 @@ func (h *SettingsController) UpdatePreferences(c *latte.Ctx) error {
 	userID, err := parseSessionUserID(c)
 	if err != nil {
 		return c.Status(401).JSON(latte.M{"status": "error", "message": "Sessão expirada."})
-	}
-	if err := h.ensurePreferencesTable(c); err != nil {
-		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível preparar as preferências."})
 	}
 	currency := c.Form("currency", "USD")
 	language := c.Form("language", "en")

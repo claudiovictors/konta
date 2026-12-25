@@ -45,9 +45,6 @@ func (h *BudgetController) Index(c *latte.Ctx) error {
 	if err != nil {
 		return c.Redirect("/", 302)
 	}
-	if err := h.ensureTable(c); err != nil {
-		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível preparar os orçamentos."})
-	}
 	categories, err := utils.LoadCategories(h.Db, c.Context())
 	if err != nil {
 		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível carregar as categorias."})
@@ -88,26 +85,10 @@ func (h *BudgetController) Index(c *latte.Ctx) error {
 	})
 }
 
-func (h *BudgetController) ensureTable(c *latte.Ctx) error {
-	_, err := h.Db.ExecContext(c.Context(), `CREATE TABLE IF NOT EXISTS budgets (
-		id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-		user_id BIGINT UNSIGNED NOT NULL,
-		category_id BIGINT UNSIGNED NOT NULL,
-		amount DECIMAL(15,2) NOT NULL DEFAULT 0.00,
-		created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-		updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-		UNIQUE KEY uq_budgets_user_category (user_id, category_id)
-	) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`)
-	return err
-}
-
 func (h *BudgetController) Store(c *latte.Ctx) error {
 	userID, err := parseSessionUserID(c)
 	if err != nil {
 		return c.Status(401).JSON(latte.M{"status": "error", "message": "Sessão expirada."})
-	}
-	if err := h.ensureTable(c); err != nil {
-		return c.Status(500).JSON(latte.M{"status": "error", "message": "Não foi possível preparar os orçamentos."})
 	}
 	categoryID, err := strconv.ParseInt(strings.TrimSpace(c.Form("category_id", "")), 10, 64)
 	if err != nil || categoryID <= 0 {

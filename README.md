@@ -1,3 +1,8 @@
+## Migrações da base de dados
+
+O schema versionado e as instruções de aplicação estão em [migrations/](migrations/README.md).
+Não execute migrações automaticamente na aplicação nem execute operações destrutivas em produção.
+
 ```sql
 CREATE DATABASE IF NOT EXISTS konta_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE konta_db;
