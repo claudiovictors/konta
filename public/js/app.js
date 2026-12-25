@@ -17,32 +17,75 @@
             return;
         }
 
-        var toast = document.createElement("div");
-        toast.className = "toast" + (variant ? " is-" + variant : "");
-        toast.setAttribute("role", "status");
+        var variants = {
+            success: { label: "Sucesso", icon: "check" },
+            danger: { label: "Erro", icon: "error" },
+            warning: { label: "Aviso", icon: "warning" },
+            info: { label: "Informação", icon: "info" },
+            default: { label: "Notificação", icon: "info" }
+        };
+        var normalizedVariant = variant === "error" ? "danger" : variant;
+        normalizedVariant = variants[normalizedVariant] ? normalizedVariant : "default";
+        var config = variants[normalizedVariant];
 
-        var textSpan = document.createElement("span");
-        textSpan.textContent = message;
+        var toast = document.createElement("div");
+        toast.className = "konta-toast konta-toast-" + normalizedVariant;
+        toast.setAttribute("role", normalizedVariant === "danger" ? "alert" : "status");
+        toast.setAttribute("aria-live", normalizedVariant === "danger" ? "assertive" : "polite");
+
+        var icon = document.createElement("span");
+        icon.className = "konta-toast-icon";
+        icon.setAttribute("aria-hidden", "true");
+        var iconPaths = {
+            check: '<path d="M4.5 12.5l4.2 4.2L19.5 6" />',
+            error: '<path d="M12 8v4" /><path d="M12 16h.01" /><circle cx="12" cy="12" r="9" />',
+            warning: '<path d="M12 9v4" /><path d="M12 17h.01" /><path d="M10.3 4.2L2.6 17.5A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.5L13.7 4.2a2 2 0 0 0-3.4 0z" />',
+            info: '<circle cx="12" cy="12" r="9" /><path d="M12 11v5" /><path d="M12 8h.01" />'
+        };
+        icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + iconPaths[config.icon] + '</svg>';
+
+        var content = document.createElement("div");
+        content.className = "konta-toast-content";
+
+        var title = document.createElement("div");
+        title.className = "konta-toast-title";
+        title.textContent = config.label;
+
+        var text = document.createElement("div");
+        text.className = "konta-toast-message";
+        text.textContent = message;
+
+        content.appendChild(title);
+        content.appendChild(text);
 
         var closeBtn = document.createElement("button");
         closeBtn.type = "button";
-        closeBtn.className = "icon-btn-ghost";
+        closeBtn.className = "konta-toast-close";
         closeBtn.setAttribute("aria-label", "Fechar aviso");
-        closeBtn.textContent = "×";
+        closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>';
         closeBtn.addEventListener("click", function () {
-            toast.remove();
+            toast.classList.add("is-leaving");
+            window.setTimeout(function () { toast.remove(); }, 300);
         });
 
-        toast.appendChild(textSpan);
+        toast.appendChild(icon);
+        toast.appendChild(content);
         toast.appendChild(closeBtn);
         container.appendChild(toast);
+        window.requestAnimationFrame(function () {
+            toast.classList.add("is-visible");
+        });
 
         window.setTimeout(function () {
             if (toast.parentNode) {
-                toast.remove();
+                toast.classList.remove("is-visible");
+                toast.classList.add("is-leaving");
+                window.setTimeout(function () { toast.remove(); }, 300);
             }
         }, 3400);
     }
+
+    window.showToast = showToast;
 
     /* =========================================
        2. THEME & DARK MODE PERSISTENCE
@@ -287,10 +330,26 @@
 
         var categorySelect = document.getElementById("tx-category");
         if (categorySelect) {
-            if (type === "income") {
-                categorySelect.value = "income";
-            } else if (categorySelect.value === "income") {
-                categorySelect.value = "food";
+            categorySelect.querySelectorAll("optgroup").forEach(function (group) {
+                var isSelected = group.getAttribute("data-category-group") === type;
+                group.disabled = !isSelected;
+                group.querySelectorAll("option").forEach(function (option) {
+                    option.disabled = !isSelected;
+                });
+            });
+
+            var selectedOption = categorySelect.options[categorySelect.selectedIndex];
+            var selectedGroup = selectedOption ? selectedOption.parentElement : null;
+            if (!selectedOption || selectedGroup.disabled || selectedGroup.getAttribute("data-category-group") !== type) {
+                var firstOption = categorySelect.querySelector('optgroup[data-category-group="' + type + '"] option');
+                if (firstOption) {
+                    categorySelect.value = firstOption.value;
+                } else {
+                    categorySelect.value = "";
+                }
+            } else if (selectedOption.disabled) {
+                var availableOption = categorySelect.querySelector('optgroup[data-category-group="' + type + '"] option:not([disabled])');
+                categorySelect.value = availableOption ? availableOption.value : "";
             }
         }
     }
@@ -354,7 +413,7 @@
                     amountInput.value = btn.getAttribute("data-tx-amount") || "";
                 }
                 if (catSelect) {
-                    catSelect.value = btn.getAttribute("data-tx-category") || "food";
+                    catSelect.value = btn.getAttribute("data-tx-category") || "";
                 }
                 if (descInput) {
                     descInput.value = btn.getAttribute("data-tx-title") || "";

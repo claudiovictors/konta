@@ -14,8 +14,9 @@ var months = []string{
 	"Set", "Out", "Nov", "Dez",
 }
 
+// SessionSameSite converts a string config value into http.SameSite.
 func SessionSameSite(value string) http.SameSite {
-	switch strings.ToLower(value) {
+	switch strings.ToLower(strings.TrimSpace(value)) {
 	case "strict":
 		return http.SameSiteStrictMode
 	case "none":
@@ -39,19 +40,39 @@ func Greeting() string {
 	}
 }
 
-// FormatDate formats a date with a relative label.
+// FormatDate formats a date with a relative label ("Hoje, 22 Dez 2026").
 func FormatDate(date time.Time) string {
-	now := time.Now()
-
-	if sameDay(date, now) {
-		return "Hoje, " + date.Format("02") + " " +
-			months[int(date.Month())-1] + " " + date.Format("2006")
+	if date.IsZero() {
+		return ""
 	}
 
-	return date.Format("02") + " " +
-		months[int(date.Month())-1] + " " + date.Format("2006")
+	now := time.Now()
+	base := date.Format("02") + " " + months[int(date.Month())-1] + " " + date.Format("2006")
+
+	if sameDay(date, now) {
+		return "Hoje, " + base
+	}
+
+	return base
 }
 
+// FormatShortDate formats a date in compact pt format ("22 Dez 2026").
+func FormatShortDate(date time.Time) string {
+	if date.IsZero() {
+		return ""
+	}
+
+	return date.Format("02") + " " + months[int(date.Month())-1] + " " + date.Format("2006")
+}
+
+// FormatDateBR formats a date as DD/MM/YYYY.
+func FormatDateBR(date time.Time) string {
+	if date.IsZero() {
+		return ""
+	}
+
+	return date.Format("02/01/2006")
+}
 
 func sameDay(a, b time.Time) bool {
 	ay, am, ad := a.Date()
@@ -60,7 +81,33 @@ func sameDay(a, b time.Time) bool {
 	return ay == by && am == bm && ad == bd
 }
 
-// FormatCurrency formats a value in Angolan Kwanza.
+// FormatInteger formats an integer with dot thousand separators.
+func FormatInteger(value int64) string {
+	negative := value < 0
+	raw := strconv.FormatInt(value, 10)
+	raw = strings.TrimPrefix(raw, "-")
+
+	var result strings.Builder
+	for i, char := range raw {
+		if i > 0 && (len(raw)-i)%3 == 0 {
+			result.WriteString(".")
+		}
+		result.WriteRune(char)
+	}
+
+	if negative {
+		return "-" + result.String()
+	}
+
+	return result.String()
+}
+
+// FormatNumber formats an integer with thousand separators.
+func FormatNumber(value int64) string {
+	return FormatInteger(value)
+}
+
+// FormatCurrency formats a value in Angolan Kwanza (e.g. "12.500,00 Kz").
 func FormatCurrency(value float64) string {
 	formatted := strconv.FormatFloat(value, 'f', 2, 64)
 	parts := strings.Split(formatted, ".")
@@ -72,12 +119,10 @@ func FormatCurrency(value float64) string {
 	integer = strings.TrimPrefix(integer, "-")
 
 	var result strings.Builder
-
 	for i, char := range integer {
 		if i > 0 && (len(integer)-i)%3 == 0 {
 			result.WriteString(".")
 		}
-
 		result.WriteRune(char)
 	}
 
@@ -89,9 +134,23 @@ func FormatCurrency(value float64) string {
 	return fmt.Sprintf("%s%s,%s Kz", sign, result.String(), decimal)
 }
 
-// FormatNumber formats a number with thousand separators.
-func FormatNumber(value int64) string {
-	return FormatCurrency(float64(value))[:0] // Implement with FormatInteger below.
+// FormatKz is an alias for FormatCurrency for template readability.
+func FormatKz(value float64) string {
+	return FormatCurrency(value)
+}
+
+// FormatSignedKz formats a transaction amount with explicit + / - prefix.
+func FormatSignedKz(txType string, amount float64) string {
+	abs := amount
+	if abs < 0 {
+		abs = -abs
+	}
+
+	if strings.EqualFold(strings.TrimSpace(txType), "income") {
+		return "+" + FormatCurrency(abs)
+	}
+
+	return "-" + FormatCurrency(abs)
 }
 
 // Truncate limits a string to a maximum length.
@@ -101,7 +160,6 @@ func Truncate(value string, limit int) string {
 	}
 
 	runes := []rune(value)
-
 	if len(runes) <= limit {
 		return value
 	}
@@ -109,6 +167,7 @@ func Truncate(value string, limit int) string {
 	return string(runes[:limit]) + "..."
 }
 
+// CheckMimeType checks whether file matches any allowed mime type.
 func CheckMimeType(file string, mimetype []string) bool {
 	for _, mimes := range mimetype {
 		if file == mimes {

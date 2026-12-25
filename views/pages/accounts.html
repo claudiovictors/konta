@@ -1,0 +1,1123 @@
+{{ define "content" }}
+
+<section class="page-header">
+  <div class="page-header-text">
+    <h1 class="page-title">Contas e Bancos</h1>
+    <p class="page-description">
+      Registe quanto tem em cada banco (BAI, BFA, Atlântico, Dinheiro) e
+      acompanhe entradas e saídas por conta.
+    </p>
+  </div>
+  <div class="page-header-actions">
+    <button
+      type="button"
+      class="btn btn-secondary"
+      data-modal-open="transfer-modal"
+    >
+      <svg
+        class="icon icon-sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m16 3 4 4-4 4"></path>
+        <path d="M20 7H4"></path>
+        <path d="m8 21-4-4 4-4"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+      <span>Transferir</span>
+    </button>
+    <button
+      type="button"
+      class="btn btn-primary"
+      data-modal-open="account-modal"
+    >
+      <svg
+        class="icon icon-sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12h14"></path>
+        <path d="M12 5v14"></path>
+      </svg>
+      <span>Nova Conta</span>
+    </button>
+  </div>
+</section>
+
+<!-- Saldo Consolidado e Fluxo do Mês -->
+<section class="summary-grid" aria-label="Resumo das contas">
+  <article class="summary-card summary-card-balance">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-balance" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+            ></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Saldo Total nas Contas</span>
+      </div>
+      <button
+        type="button"
+        class="icon-btn icon-btn-ghost balance-visibility-btn"
+        data-balance-toggle
+        aria-label="Ocultar ou mostrar saldo"
+        aria-pressed="false"
+      >
+        <svg
+          class="icon icon-eye-open"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        </svg>
+        <svg
+          class="icon icon-eye-closed"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path>
+          <path
+            d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"
+          ></path>
+          <path
+            d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"
+          ></path>
+          <line x1="2" x2="22" y1="2" y2="22"></line>
+        </svg>
+      </button>
+    </div>
+    <div
+      class="summary-card-value tabular-nums"
+      data-sensitive-value="485.000,00 Kz"
+    >
+      485.000,00 Kz
+    </div>
+    <p class="summary-card-note">Soma de 5 contas activas · 1 inactiva</p>
+  </article>
+
+  <article class="summary-card summary-card-income">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-income" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 19V5"></path>
+            <path d="m5 12 7-7 7 7"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Entradas no Mês</span>
+      </div>
+    </div>
+    <div class="summary-card-value tabular-nums">+350.000,00 Kz</div>
+    <p class="summary-card-note">Creditadas em BAI e BFA</p>
+  </article>
+
+  <article class="summary-card summary-card-expense">
+    <div class="summary-card-head">
+      <div class="summary-card-title-group">
+        <span class="summary-icon summary-icon-expense" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M12 5v14"></path>
+            <path d="m19 12-7 7-7-7"></path>
+          </svg>
+        </span>
+        <span class="summary-card-label">Saídas no Mês</span>
+      </div>
+    </div>
+    <div class="summary-card-value tabular-nums">-100.000,00 Kz</div>
+    <p class="summary-card-note">Distribuídas por 4 contas</p>
+  </article>
+</section>
+
+<!-- Barra de Pesquisa e Filtros por Tipo de Conta -->
+<section class="card filter-card" aria-label="Filtros de contas">
+  <div class="filter-bar">
+    <div class="filter-search">
+      <svg
+        class="icon search-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="search"
+        id="account-search"
+        class="form-input form-input-search"
+        placeholder="Pesquisar por banco ou nome da conta..."
+        data-account-filter-search
+        aria-label="Pesquisar contas"
+      />
+    </div>
+
+    <div class="filter-controls">
+      <div
+        class="segmented-tabs"
+        role="tablist"
+        aria-label="Filtrar por tipo de conta"
+      >
+        <button
+          type="button"
+          class="segmented-tab is-active"
+          data-account-type-filter="all"
+          role="tab"
+          aria-selected="true"
+        >
+          Todas
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-account-type-filter="bank"
+          role="tab"
+          aria-selected="false"
+        >
+          Bancos
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-account-type-filter="cash"
+          role="tab"
+          aria-selected="false"
+        >
+          Dinheiro
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-account-type-filter="wallet"
+          role="tab"
+          aria-selected="false"
+        >
+          Carteira digital
+        </button>
+        <button
+          type="button"
+          class="segmented-tab"
+          data-account-type-filter="savings"
+          role="tab"
+          aria-selected="false"
+        >
+          Poupança
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lista de Contas / Bancos -->
+<section class="accounts-grid" aria-label="Contas registadas">
+  <!-- Conta 1: Banco BAI Principal -->
+  <article
+    class="card account-card"
+    data-account-card
+    data-account-id="1"
+    data-account-type="bank"
+    data-account-search="banco bai principal bai ao06 0040"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-bai" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 9h1"></path>
+            <path d="M14 9h1"></path>
+            <path d="M9 13h1"></path>
+            <path d="M14 13h1"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Banco BAI Principal</h2>
+          <span class="account-meta-line"
+            >BAI · Banco · AO06 0040 •••• 3912</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="250.000,00 Kz"
+        >250.000,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums"
+          >+250.000 Kz</span
+        >
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums"
+          >-84.000 Kz</span
+        >
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>84.000,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <a href="transactions.html?q=BAI" class="account-link-subtle"
+        >Ver movimentos</a
+      >
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="1"
+        data-account-name="Banco BAI Principal"
+        data-opening-balance="84.000,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Conta 2: Banco BFA -->
+  <article
+    class="card account-card"
+    data-account-card
+    data-account-id="2"
+    data-account-type="bank"
+    data-account-search="banco bfa bfa ao06 0006"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-bfa" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 9h1"></path>
+            <path d="M14 9h1"></path>
+            <path d="M9 13h1"></path>
+            <path d="M14 13h1"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Banco BFA</h2>
+          <span class="account-meta-line"
+            >BFA · Banco · AO06 0006 •••• 8241</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="145.000,00 Kz"
+        >145.000,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums"
+          >+100.000 Kz</span
+        >
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums"
+          >-8.500 Kz</span
+        >
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>53.500,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <a href="transactions.html?q=BFA" class="account-link-subtle"
+        >Ver movimentos</a
+      >
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="2"
+        data-account-name="Banco BFA"
+        data-opening-balance="53.500,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Conta 3: Millennium Atlântico -->
+  <article
+    class="card account-card"
+    data-account-card
+    data-account-id="3"
+    data-account-type="bank"
+    data-account-search="millennium atlântico atl banco ao06 0055"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-atl" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 21h18"></path>
+            <path d="M5 21V7l7-4 7 4v14"></path>
+            <path d="M9 9h1"></path>
+            <path d="M14 9h1"></path>
+            <path d="M9 13h1"></path>
+            <path d="M14 13h1"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Millennium Atlântico</h2>
+          <span class="account-meta-line"
+            >ATL · Banco · AO06 0055 •••• 1074</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="55.000,00 Kz"
+        >55.000,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums">0 Kz</span>
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums"
+          >-2.500 Kz</span
+        >
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>57.500,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <a href="transactions.html?q=Atlântico" class="account-link-subtle"
+        >Ver movimentos</a
+      >
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="3"
+        data-account-name="Millennium Atlântico"
+        data-opening-balance="57.500,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Conta 4: Dinheiro (Mão) -->
+  <article
+    class="card account-card"
+    data-account-card
+    data-account-id="4"
+    data-account-type="cash"
+    data-account-search="dinheiro mão cash carteira física"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-cash" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="20" height="12" x="2" y="6" rx="2"></rect>
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M6 12h.01M18 12h.01"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Dinheiro (Mão)</h2>
+          <span class="account-meta-line">CASH · Dinheiro físico</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="20.000,00 Kz"
+        >20.000,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums">0 Kz</span>
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums"
+          >-5.000 Kz</span
+        >
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>25.000,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <a href="transactions.html?q=Dinheiro" class="account-link-subtle"
+        >Ver movimentos</a
+      >
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="4"
+        data-account-name="Dinheiro (Mão)"
+        data-opening-balance="25.000,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Conta 5: Multicaixa Express (Carteira Digital) -->
+  <article
+    class="card account-card"
+    data-account-card
+    data-account-id="5"
+    data-account-type="wallet"
+    data-account-search="multicaixa express mcx carteira digital emis"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-wallet" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+            <path d="M12 18h.01"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Multicaixa Express</h2>
+          <span class="account-meta-line">MCX · Carteira digital</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="15.000,00 Kz"
+        >15.000,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums">0 Kz</span>
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums">0 Kz</span>
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>15.000,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <a href="transactions.html" class="account-link-subtle">Ver movimentos</a>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="5"
+        data-account-name="Multicaixa Express"
+        data-opening-balance="15.000,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Conta 6: Poupança Reserva (Inactiva) -->
+  <article
+    class="card account-card is-inactive"
+    data-account-card
+    data-account-id="6"
+    data-account-type="savings"
+    data-account-search="poupança reserva bai inactiva"
+  >
+    <div class="account-card-head">
+      <div class="budget-category">
+        <span class="cat-icon cat-icon-bank-savings" aria-hidden="true">
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"
+            ></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path>
+          </svg>
+        </span>
+        <div>
+          <h2 class="budget-title">Poupança Reserva</h2>
+          <span class="account-meta-line">BAI · Poupança · Inactiva</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-balance-block">
+      <span class="account-balance-label">Saldo actual</span>
+      <strong
+        class="account-balance-value tabular-nums"
+        data-sensitive-value="0,00 Kz"
+        >0,00 Kz</strong
+      >
+    </div>
+
+    <div class="account-flow-grid">
+      <div class="account-flow-item">
+        <span class="account-flow-label">Entradas (mês)</span>
+        <span class="account-flow-value is-income tabular-nums">0 Kz</span>
+      </div>
+      <div class="account-flow-item">
+        <span class="account-flow-label">Saídas (mês)</span>
+        <span class="account-flow-value is-expense tabular-nums">0 Kz</span>
+      </div>
+    </div>
+
+    <div class="budget-footer">
+      <span class="budget-spent tabular-nums">
+        Saldo inicial: <strong>0,00 Kz</strong>
+      </span>
+    </div>
+
+    <div class="account-card-actions">
+      <span class="tx-row-meta">Sem actividade</span>
+      <button
+        type="button"
+        class="btn btn-secondary btn-sm"
+        data-modal-open="adjust-account-modal"
+        data-account-id="6"
+        data-account-name="Poupança Reserva"
+        data-opening-balance="0,00"
+      >
+        Ajustar saldo inicial
+      </button>
+    </div>
+  </article>
+
+  <!-- Estado Vazio (mostrado pelo JS se os filtros não encontrarem contas) -->
+  <article
+    class="card budget-card budget-card-empty"
+    id="accounts-empty-state"
+    hidden
+  >
+    <div class="empty-state">
+      <div class="empty-state-icon" aria-hidden="true">
+        <svg
+          class="icon icon-lg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 21h18"></path>
+          <path d="M5 21V7l7-4 7 4v14"></path>
+        </svg>
+      </div>
+      <h2 class="empty-state-title">Nenhuma conta encontrada</h2>
+      <p class="empty-state-text">
+        Não existem contas que correspondam à pesquisa ou filtro seleccionado.
+      </p>
+      <div class="empty-state-actions">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          data-account-filter-reset
+        >
+          Limpar filtros
+        </button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          data-modal-open="account-modal"
+        >
+          Nova Conta
+        </button>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- Distribuição do Saldo e Movimentações Recentes por Conta -->
+<section
+  class="dashboard-grid"
+  aria-label="Distribuição e movimentos por conta"
+>
+  <!-- Distribuição do Saldo Total -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Distribuição por Conta</h2>
+        <p class="card-subtitle">
+          Percentagem do saldo total em cada instituição
+        </p>
+      </div>
+    </div>
+
+    <div class="account-dist-list">
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">Banco BAI Principal</span>
+          <span class="account-dist-meta tabular-nums">250.000 Kz · 51,5%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuenow="52"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Percentagem no Banco BAI Principal"
+        >
+          <div class="progress-fill dist-fill-bai" style="width: 51.5%"></div>
+        </div>
+      </div>
+
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">Banco BFA</span>
+          <span class="account-dist-meta tabular-nums">145.000 Kz · 29,9%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuenow="30"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Percentagem no Banco BFA"
+        >
+          <div class="progress-fill dist-fill-bfa" style="width: 29.9%"></div>
+        </div>
+      </div>
+
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">Millennium Atlântico</span>
+          <span class="account-dist-meta tabular-nums">55.000 Kz · 11,3%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuenow="11"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Percentagem no Millennium Atlântico"
+        >
+          <div class="progress-fill dist-fill-atl" style="width: 11.3%"></div>
+        </div>
+      </div>
+
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">Dinheiro (Mão)</span>
+          <span class="account-dist-meta tabular-nums">20.000 Kz · 4,1%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuenow="4"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Percentagem em Dinheiro"
+        >
+          <div class="progress-fill dist-fill-cash" style="width: 4.1%"></div>
+        </div>
+      </div>
+
+      <div class="account-dist-item">
+        <div class="account-dist-head">
+          <span class="account-dist-name">Multicaixa Express</span>
+          <span class="account-dist-meta tabular-nums">15.000 Kz · 3,1%</span>
+        </div>
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuenow="3"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-label="Percentagem no Multicaixa Express"
+        >
+          <div class="progress-fill dist-fill-wallet" style="width: 3.1%"></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Últimas Movimentações por Conta -->
+  <article class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Últimas Movimentações</h2>
+        <p class="card-subtitle">Actividade recente associada às suas contas</p>
+      </div>
+      <a href="transactions.html" class="link-action">
+        <span>Ver todas</span>
+        <svg
+          class="icon icon-xs"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <ul class="tx-list">
+      <li class="tx-item">
+        <div class="tx-item-main">
+          <span
+            class="cat-icon cat-icon-sm cat-icon-bank-bai"
+            aria-hidden="true"
+          >
+            <svg
+              class="icon icon-sm"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3v12"></path>
+              <path d="m8 11 4 4 4-4"></path>
+              <path
+                d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"
+              ></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Salário</span>
+            <span class="tx-item-meta">Banco BAI Principal</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-income tabular-nums">+250.000 Kz</span>
+          <span class="tx-date tabular-nums">10/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item">
+        <div class="tx-item-main">
+          <span
+            class="cat-icon cat-icon-sm cat-icon-bank-bfa"
+            aria-hidden="true"
+          >
+            <svg
+              class="icon icon-sm"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Pagamento de energia</span>
+            <span class="tx-item-meta">Banco BFA · ENDE</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">-8.500 Kz</span>
+          <span class="tx-date tabular-nums">09/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item">
+        <div class="tx-item-main">
+          <span
+            class="cat-icon cat-icon-sm cat-icon-bank-atl"
+            aria-hidden="true"
+          >
+            <svg
+              class="icon icon-sm"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+              <path d="M12 18h.01"></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Recarga Unitel</span>
+            <span class="tx-item-meta">Millennium Atlântico</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">-2.500 Kz</span>
+          <span class="tx-date tabular-nums">08/12/2026</span>
+        </div>
+      </li>
+
+      <li class="tx-item">
+        <div class="tx-item-main">
+          <span
+            class="cat-icon cat-icon-sm cat-icon-bank-cash"
+            aria-hidden="true"
+          >
+            <svg
+              class="icon icon-sm"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect width="20" height="12" x="2" y="6" rx="2"></rect>
+              <circle cx="12" cy="12" r="2"></circle>
+              <path d="M6 12h.01M18 12h.01"></path>
+            </svg>
+          </span>
+          <div class="tx-item-info">
+            <span class="tx-item-title">Transporte</span>
+            <span class="tx-item-meta">Dinheiro (Mão)</span>
+          </div>
+        </div>
+        <div class="tx-item-values">
+          <span class="tx-amount is-expense tabular-nums">-5.000 Kz</span>
+          <span class="tx-date tabular-nums">15/12/2026</span>
+        </div>
+      </li>
+    </ul>
+  </article>
+</section>
+
+<!-- Modal: Nova Conta -->
+<div class="modal-overlay" id="account-modal" hidden>
+  <form id="account-form" action="/accounts" method="post" class="modal-card">
+    <h2 class="card-title">Nova Conta Bancária</h2>
+    <div class="form-group">
+      <label for="acc-name" class="form-label">Nome da conta</label>
+      <input
+        id="acc-name"
+        name="name"
+        type="text"
+        class="form-input"
+        placeholder="Ex: Banco BAI Principal"
+        required
+      />
+    </div>
+    <div class="form-group">
+      <label for="acc-institution" class="form-label"
+        >Instituição / Código</label
+      >
+      <input
+        id="acc-institution"
+        name="institution"
+        type="text"
+        class="form-input"
+        placeholder="BAI, BFA, ATL, CASH"
+      />
+    </div>
+    <div class="form-group">
+      <label for="acc-type" class="form-label">Tipo</label>
+      <select id="acc-type" name="account_type" class="form-select">
+        <option value="bank" selected>Banco</option>
+        <option value="cash">Dinheiro (Mão)</option>
+        <option value="wallet">Carteira digital</option>
+        <option value="savings">Poupança</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="acc-opening" class="form-label">Saldo inicial (Kz)</label>
+      <input
+        id="acc-opening"
+        name="opening_balance"
+        type="text"
+        class="form-input"
+        placeholder="0,00"
+        required
+      />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-modal-close>
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary">Guardar conta</button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal: Ajustar Saldo Inicial -->
+<div class="modal-overlay" id="adjust-account-modal" hidden>
+  <form
+    id="adjust-account-form"
+    action="/accounts/opening-balance"
+    method="post"
+    class="modal-card"
+  >
+    <h2 class="card-title">Ajustar Saldo Inicial</h2>
+    <input type="hidden" name="account_id" id="adjust-account-id" />
+    <div class="form-group">
+      <label for="adjust-opening" class="form-label"
+        >Novo saldo inicial (Kz)</label
+      >
+      <input
+        id="adjust-opening"
+        name="opening_balance"
+        type="text"
+        class="form-input"
+        required
+      />
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-ghost" data-modal-close>
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary">Recalcular saldo</button>
+    </div>
+  </form>
+</div>
+
+{{ end }}

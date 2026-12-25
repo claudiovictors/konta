@@ -1485,6 +1485,14 @@ h4,
     min-width: 0;
 }
 
+.tx-item-empty {
+    display: flex;
+    margin-top: 40px;
+    min-height: auto;
+    align-items: center;
+    justify-content: center;
+}
+
 .cat-icon {
     width: 42px;
     height: 42px;
@@ -2566,43 +2574,98 @@ h4,
     margin-top: 0.25rem;
 }
 
-/* Toast Notifications */
+/* Toast notifications */
 .toast-container {
-    position: fixed;
-    bottom: 1.5rem;
-    right: 1.5rem;
+    position: fixed !important;
+    right: 24px !important;
+    bottom: 24px !important;
+    z-index: 1000 !important;
+    width: 390px;
+    max-width: calc(100vw - 32px);
     display: flex;
     flex-direction: column;
-    gap: 0.625rem;
-    z-index: 100;
+    gap: 10px;
     pointer-events: none;
 }
 
-.toast {
-    pointer-events: auto;
-    min-width: 260px;
-    max-width: 380px;
-    padding: 0.875rem 1rem;
-    border-radius: var(--radius-md);
-    background-color: var(--text-primary);
-    color: #FFFFFF;
-    font-size: 0.875rem;
-    font-weight: 500;
-    box-shadow: var(--shadow-dropdown);
-    display: flex;
+.konta-toast {
+    display: grid !important;
+    grid-template-columns: 38px minmax(0, 1fr) 28px;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    animation: modalSlideIn var(--transition-fast);
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 12px 13px 14px;
+    border: 1px solid #e4e4e7 !important;
+    border-radius: 12px;
+    background: #ffffff !important;
+    color: #18181b !important;
+    box-shadow: 0 12px 32px rgba(24, 24, 27, 0.14), 0 2px 8px rgba(24, 24, 27, 0.08) !important;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: auto;
 }
 
-.toast.is-success {
-    background-color: var(--primary-dark);
+.konta-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-.toast.is-danger {
-    background-color: #B93838;
+.konta-toast.is-leaving {
+    opacity: 0;
+    transform: translateY(8px);
 }
+
+.konta-toast-icon {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.konta-toast-icon svg { width: 20px; height: 20px; }
+
+.konta-toast-success .konta-toast-icon { background: #dcfce7; color: #16a34a; }
+.konta-toast-danger .konta-toast-icon { background: #fee2e2; color: #dc2626; }
+.konta-toast-warning .konta-toast-icon { background: #ffedd5; color: #ea580c; }
+.konta-toast-info .konta-toast-icon { background: #e0f2fe; color: #0284c7; }
+.konta-toast-default .konta-toast-icon { background: #f4f4f5; color: #52525b; }
+
+.konta-toast-content { min-width: 0; }
+
+.konta-toast-title {
+    color: #18181b !important;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 18px;
+}
+
+.konta-toast-message {
+    margin-top: 2px;
+    color: #52525b !important;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+}
+
+.konta-toast-close {
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+}
+
+.konta-toast-close svg { width: 16px; height: 16px; }
+.konta-toast-close:hover { background: #f4f4f5; color: #3f3f46; }
 
 /* =========================================
    15. MOBILE NAVIGATION
@@ -2752,12 +2815,6 @@ html.dark .summary-icon-expense {
     background-color: rgba(220, 98, 98, 0.2);
 }
 
-html[data-theme="dark"] .toast,
-html.dark .toast {
-    background-color: #2D2D30;
-    border: 1px solid var(--border-strong);
-}
-
 html[data-theme="dark"] .mobile-balance-hero,
 html.dark .mobile-balance-hero {
     background: linear-gradient(135deg, #2D2D30 0%, #37373D 100%);
@@ -2776,6 +2833,254 @@ html[data-theme="dark"] .sidebar-link.is-active,
 html.dark .sidebar-link.is-active {
     background-color: rgba(55, 148, 255, 0.16);
     color: #FFFFFF;
+}
+
+/* Botão ghost */
+.btn-ghost {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+}
+
+.btn-ghost:hover {
+    background-color: var(--surface-muted);
+    color: var(--text-primary);
+}
+
+/* Accounts & Banks Page */
+.accounts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.account-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.account-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.account-card.is-inactive {
+    opacity: 0.78;
+}
+
+.account-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.account-balance-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.account-balance-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.account-balance-value {
+    font-family: "Plus Jakarta Sans", "DM Sans", sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+.account-meta-line {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    flex-wrap: wrap;
+}
+
+.account-flow-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.account-flow-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.account-flow-label {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.account-flow-value {
+    font-size: 0.875rem;
+    font-weight: 700;
+}
+
+.account-flow-value.is-income {
+    color: var(--success);
+}
+
+.account-flow-value.is-expense {
+    color: var(--danger);
+}
+
+.account-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.account-link-subtle {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+.account-link-subtle:hover {
+    text-decoration: underline;
+}
+
+/* Bank / Institution Icon Accents */
+.cat-icon-bank-bai {
+    background-color: #E6F2EE;
+    color: #0F6E4C;
+}
+
+.cat-icon-bank-bfa {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.cat-icon-bank-atl {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.cat-icon-bank-wallet {
+    background-color: #EDE9FE;
+    color: #6D28D9;
+}
+
+.cat-icon-bank-cash {
+    background-color: #D1FAE5;
+    color: #047857;
+}
+
+.cat-icon-bank-savings {
+    background-color: #F1F5F9;
+    color: #475569;
+}
+
+/* Account Distribution Bars */
+.account-dist-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.account-dist-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4375rem;
+}
+
+.account-dist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+}
+
+.account-dist-name {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.account-dist-meta {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.dist-fill-bai {
+    background-color: var(--primary);
+}
+
+.dist-fill-bfa {
+    background-color: #F59E0B;
+}
+
+.dist-fill-atl {
+    background-color: #3B82F6;
+}
+
+.dist-fill-cash {
+    background-color: #10B981;
+}
+
+.dist-fill-wallet {
+    background-color: #8B5CF6;
+}
+
+.budget-card-empty {
+    grid-column: 1 / -1;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] .cat-icon-bank-bai,
+html.dark .cat-icon-bank-bai {
+    background-color: rgba(31, 163, 113, 0.2);
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] .cat-icon-bank-bfa,
+html.dark .cat-icon-bank-bfa {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #FCD34D;
+}
+
+html[data-theme="dark"] .cat-icon-bank-atl,
+html.dark .cat-icon-bank-atl {
+    background-color: rgba(59, 130, 246, 0.2);
+    color: #93C5FD;
+}
+
+html[data-theme="dark"] .cat-icon-bank-wallet,
+html.dark .cat-icon-bank-wallet {
+    background-color: rgba(139, 92, 246, 0.2);
+    color: #C4B5FD;
+}
+
+html[data-theme="dark"] .cat-icon-bank-cash,
+html.dark .cat-icon-bank-cash {
+    background-color: rgba(16, 185, 129, 0.2);
+    color: #6EE7B7;
+}
+
+html[data-theme="dark"] .cat-icon-bank-savings,
+html.dark .cat-icon-bank-savings {
+    background-color: rgba(148, 163, 184, 0.2);
+    color: #CBD5E1;
 }
 
 /* =========================================
@@ -2836,6 +3141,13 @@ html.dark .sidebar-link.is-active {
 }
 
 @media (max-width: 720px) {
+    .toast-container {
+        left: 1rem !important;
+        right: 1rem !important;
+        bottom: calc(var(--bottom-nav-height) + 1rem) !important;
+        width: auto;
+    }
+
     .top-header {
         height: 62px;
         padding: 0 1rem;
@@ -3003,16 +3315,6 @@ html.dark .sidebar-link.is-active {
         width: auto;
     }
 
-    .toast-container {
-        left: 1rem;
-        right: 1rem;
-        bottom: calc(var(--bottom-nav-height) + 1rem);
-    }
-
-    .toast {
-        min-width: 0;
-        max-width: none;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3022,5 +3324,20 @@ html.dark .sidebar-link.is-active {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 1120px) {
+    .budgets-grid,
+    .accounts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .budgets-grid,
+    .accounts-grid,
+    .reports-kpi-grid {
+        grid-template-columns: 1fr;
     }
 }

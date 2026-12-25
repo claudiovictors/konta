@@ -49,12 +49,13 @@ func main() {
 
 	// 4. Instanciação dos Controladores
 	auth := controllers.NewAuthController(db)
-	home := controllers.NewHomeController()
-	budget := controllers.NewBudgetController()
-	report := controllers.NewReportsController()
-	setting := controllers.NewSettingsController()
-	transi := controllers.NewTransitionController()
+	home := controllers.NewHomeController(db)
+	budget := controllers.NewBudgetController(db)
+	report := controllers.NewReportsController(db)
+	setting := controllers.NewSettingsController(db)
+	transi := controllers.NewTransitionController(db)
 	profile := controllers.NewProfileController(db)
+	accounts := controllers.NewAccountsController(db)
 
 	// Rotas públicas / visitantes (redirecionam se já estiver autenticado)
 	app.With(middlewares.GuestMiddleware()).GET("/", auth.Index)
@@ -63,10 +64,20 @@ func main() {
 	app.With(middlewares.GuestMiddleware()).GET("/register", auth.Register)
 	app.With(latte.RateLimit(10, time.Minute)).POST("/register", auth.Store)
 
+	// Account
+	app.With(middlewares.AuthMiddleware(db)).GET("/accounts", accounts.Index)
+	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(15, time.Minute)).POST("/accounts", accounts.Store)
+	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(15, time.Minute)).POST("/accounts/opening-balance", accounts.AdjustOpeningBalance)
+	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(15, time.Minute)).POST("/accounts/toggle", accounts.ToggleActive)
+
 	// Rotas protegidas (exigem sessão autenticada válida)
 	app.With(middlewares.AuthMiddleware(db)).GET("/dashboard", home.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/logout", auth.Logout)
+
+	// transition
 	app.With(middlewares.AuthMiddleware(db)).GET("/transactions", transi.Index)
+	app.With(middlewares.AuthMiddleware(db), latte.RateLimit(10, time.Minute)).POST("/transactions", transi.Store)
+
 	app.With(middlewares.AuthMiddleware(db)).GET("/budgets", budget.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/reports", report.Index)
 	app.With(middlewares.AuthMiddleware(db)).GET("/settings", setting.Index)

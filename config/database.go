@@ -21,9 +21,18 @@ func (d *DatabaseConfig) Connect() (*sql.DB, error) {
 	}
 
 	db, err := sql.Open(d.Driver, dsn.FormatDSN())
-
 	if err != nil {
 		return nil, err
+	}
+
+	if d.Pool.MaxOpen > 0 {
+		db.SetMaxOpenConns(d.Pool.MaxOpen)
+	}
+	if d.Pool.MaxIdle > 0 {
+		db.SetMaxIdleConns(d.Pool.MaxIdle)
+	}
+	if d.Pool.MaxConn > 0 {
+		db.SetConnMaxLifetime(time.Duration(d.Pool.MaxConn) * time.Minute)
 	}
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)

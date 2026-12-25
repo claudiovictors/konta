@@ -66,7 +66,81 @@
             </main>
         </div>
     </div>
+    
+    <!-- =========================================================
+         MODAIS (Nova Movimentação)
+    ========================================================= -->
+    <div class="modal-overlay" id="transaction-modal" role="dialog" aria-modal="true" aria-labelledby="transaction-modal-title" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title" id="transaction-modal-title">Nova Movimentação</h2>
+                <button type="button" class="icon-btn modal-close-btn" data-modal-close aria-label="Fechar janela">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
 
+            <form class="modal-form" id="transaction-form" action="/transactions" method="post">
+                <div class="segmented-control" role="tablist" aria-label="Tipo de movimentação">
+                    <button type="button" class="segmented-btn is-active" data-tx-form-type="expense" role="tab" aria-selected="true">Despesa</button>
+                    <button type="button" class="segmented-btn" data-tx-form-type="income" role="tab" aria-selected="false">Receita</button>
+                </div>
+                <input type="hidden" name="type" id="tx-form-type" value="expense">
+
+                <div class="form-group">
+                    <label for="tx-amount" class="form-label">Valor</label>
+                    <div class="amount-input-wrap">
+                        <input type="text" id="tx-amount" name="amount" class="amount-input tabular-nums" placeholder="15.000" />
+                        <span class="amount-currency">Kz</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tx-category" class="form-label">Categoria</label>
+                    <select id="tx-category" name="category" class="form-select">
+                        <optgroup label="Despesas" data-category-group="expense">
+                            {{ range .categories }}{{ if eq .Type "expense" }}<option value="{{ .ID }}">{{ .Name }}</option>{{ end }}{{ end }}
+                        </optgroup>
+                        <optgroup label="Receitas" data-category-group="income">
+                            {{ range .categories }}{{ if eq .Type "income" }}<option value="{{ .ID }}">{{ .Name }}</option>{{ end }}{{ end }}
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tx-description" class="form-label">Descrição (opcional)</label>
+                    <input type="text" id="tx-description" name="description" class="form-input" placeholder="Ex: Compras no Candando">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label for="tx-date" class="form-label">Data</label>
+                        <input type="date" id="tx-date" name="date" class="form-input" value="2026-12-16" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tx-account" class="form-label">Conta / Banco</label>
+                        <select id="tx-account" name="account" class="form-select">
+                            <option value="Banco BAI">Banco BAI</option>
+                            <option value="Banco BFA">Banco BFA</option>
+                            <option value="Banco Millennium Atlântico">Millennium Atlântico</option>
+                            <option value="Dinheiro (Mão)">Dinheiro (Mão)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary btn-full">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="js/transitions/transition.js"></script>
     <script src="js/users/update.js"></script>
 </body>
 </html>
