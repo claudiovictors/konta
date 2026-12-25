@@ -23,6 +23,7 @@ type DatabaseConfig struct {
 	Charset   string       `toml:"charset"`
 	ParseTime bool         `toml:"parsetime"`
 	Loc       string       `toml:"loc"`
+	TLS       bool         `toml:"tls"`
 	Pool      DBPoolConfig `toml:"pool"`
 }
 

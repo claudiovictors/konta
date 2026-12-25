@@ -3,8 +3,9 @@
 .env.*
 !.env.example
 
-# Application configuration
+# Application configuration (credentials)
 config.toml
+config.local.toml
 
 # User uploads
 public/uploads/*

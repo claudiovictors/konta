@@ -1,17 +1,19 @@
 [app]
 name = "Konta"
-baseurl = "http://127.0.0.1:8080"
+port = ":3000"
+baseurl = "http://localhost:3000"
 
 [database]
 driver = "mysql"
-host = "127.0.0.1"
+host = "localhost"
 port = 3306
 username = "root"
 password = ""
-dbname = "konta_db"
-charset = "utf8mb4"
+dbname = "konta"
+charset = "utf8mb4_general_ci"
 parsetime = true
 loc = "Local"
+tls = false
 
 [database.pool]
 max_open = 25
